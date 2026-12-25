@@ -1,0 +1,28 @@
+{
+  "name": "البطل تال — ورشة الألوميتال",
+  "short_name": "البطل تال",
+  "description": "تطبيق ورشة الألوميتال المتكامل: قطاعات الألومنيوم بأوزانها (6م و6.5م) بما فيها إيجي ماس، تخصيم الشبابيك والمطابخ، تقطيع ألواح الفيبر والكلادينج، وتسعير العميل وتكلفة الورشة بالجنيه المصري.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>البطل تال — تطبيق ورشة الألوميتال</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="البطل تال" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --background: #0b1220;
+      --content: #111c30;
+      --card: #162238;
+      --border: #263653;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #f59e0b;
+      --primary-foreground: #0f172a;
+      --secondary: #1e2d47;
+      --secondary-foreground: #e2e8f0;
+      --success: #10b981;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    html.light {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #d97706;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    /* Offline utility subset matching app markup */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-around { justify-content: space-around; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-2\.5 { gap: 10px; } .gap-3 { gap: 12px; }
+    .gap-x-3 { column-gap: 12px; } .gap-y-1 { row-gap: 4px; }
+    .space-y-0\.5 > * + * { margin-top: 2px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .w-full { width: 100%; } .h-auto { height: auto; } .h-full { height: 100%; }
+    .w-2 { width: 8px; } .h-2 { height: 8px; }
+    .w-3 { width: 12px; } .h-3 { height: 12px; }
+    .w-4 { width: 16px; } .h-4 { height: 16px; }
+    .w-5 { width: 20px; } .h-5 { height: 20px; }
+    .w-10 { width: 40px; } .h-10 { height: 40px; } .h-6 { height: 24px; }
+    .min-w-0 { min-width: 0; } .max-w-4xl { max-width: 896px; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-1 { padding: 4px; } .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; } .p-3 { padding: 12px; } .p-3\.5 { padding: 14px; } .p-6 { padding: 24px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; } .px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; } .px-3 { padding-left: 12px; padding-right: 12px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; } .py-1\.5 { padding-top: 6px; padding-bottom: 6px; } .py-2 { padding-top: 8px; padding-bottom: 8px; } .py-2\.5 { padding-top: 10px; padding-bottom: 10px; } .py-3 { padding-top: 12px; padding-bottom: 12px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .pt-1 { padding-top: 4px; } .pt-1\.5 { padding-top: 6px; } .pt-2 { padding-top: 8px; } .pt-2\.5 { padding-top: 10px; }
+    .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+    .mb-0\.5 { margin-bottom: 2px; } .mb-1 { margin-bottom: 4px; } .mb-1\.5 { margin-bottom: 6px; }
+    .mt-0\.5 { margin-top: 2px; } .mr-1 { margin-right: 4px; }
+    .rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; } .rounded-full { border-radius: 999px; }
+    .border { border: 1px solid var(--border); } .border-0 { border: 0; }
+    .border-t { border-top: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); }
+    .border-l { border-left: 1px solid rgba(255,255,255,0.4); }
+    .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; } .text-lg { font-size: 18px; }
+    .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; } .font-mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    .leading-none { line-height: 1; } .leading-tight { line-height: 1.25; } .leading-snug { line-height: 1.375; } .leading-relaxed { line-height: 1.625; }
+    .text-center { text-align: center; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .whitespace-nowrap { white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .object-cover { object-fit: cover; }
+    .cursor-pointer { cursor: pointer; } .sticky { position: sticky; } .fixed { position: fixed; } .top-0 { top: 0; } .bottom-0 { bottom: 0; } .inset-x-0 { left: 0; right: 0; } .z-40 { z-index: 40; }
+    .backdrop-blur { backdrop-filter: blur(10px); }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+    .bg-transparent { background: transparent; }
+    .bg-\[var\(--background\)\] { background: var(--background); }
+    .bg-\[var\(--content\)\] { background: var(--content); }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--card\)\]\/95 { background: color-mix(in srgb, var(--card) 94%, transparent); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); }
+    .bg-\[var\(--success\)\] { background: var(--success); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .last\:border-0:last-child { border: 0; }
+    .theme-btn { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--content); color: var(--foreground); cursor: pointer; font-size: 12px; font-weight: 700; }
+    #install-banner { margin: 10px auto 0; max-width: 896px; padding: 0 12px; }
+  </style>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      padding-bottom: 84px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sheet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .input-ctrl {
+      width: 100%;
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-ctrl:focus { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-chip.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      border-radius: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      flex: 1;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .toast-msg {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--foreground);
+      color: var(--background);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+    .badge-verified {
+      background: color-mix(in srgb, var(--success) 18%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .badge-est {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-egmas {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .client-mask {
+      filter: blur(0px);
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { padding-bottom: 0 !important; background: #fff !important; color: #000 !important; }
+      .sheet-card { border: 1px solid #ccc !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- Sticky Mobile App Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-3 py-2.5">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="app-logo-img" alt="شعار البطل تال" class="w-10 h-10 rounded-xl border border-[var(--border)] object-cover shrink-0 shadow-sm" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base font-extrabold leading-tight truncate">البطل تال</h1>
+            <span class="text-xs px-1.5 py-0.5 rounded-md badge-egmas font-bold">PRO</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate leading-tight">ألوميتال • إيجي ماس • فيبر • تسعير ج.م</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0 no-print">
+        <button id="toggle-client-mode" onclick="toggleClientMode()" title="إخفاء التكلفة والربح عند العرض للعميل"
+          class="px-2 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap">
+          <span id="client-mode-dot" class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span id="client-mode-label">وضع الورشة</span>
+        </button>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل المظهر فاتح/داكن" class="theme-btn">☀︎</button>
+        <button onclick="openSettingsModal()" title="الإعدادات والأسعار والتثبيت"
+          class="p-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-3 py-3 space-y-3">
+
+    <!-- ==================== TAB 1: PROFILES ==================== -->
+    <section id="tab-profiles" class="space-y-3">
+      <!-- Compact summary / bar length switcher -->
+      <div class="sheet-card p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold">كتالوج القطاعات والأوزان</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="profiles-count-sub">شبابيك ومطابخ • إيجي ماس • شريف • السلام • السعد</p>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <button id="len-btn-6" onclick="setGlobalBarLen(6)" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">عود 6 متر</button>
+            <button id="len-btn-65" onclick="setGlobalBarLen(6.5)" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)]">عود 6.5 متر</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="profile-search" type="search" oninput="renderProfiles()" placeholder="ابحث باسم القطاع أو الكود (مثل E105، جامبو، 6600، مطبخ)..." class="input-ctrl" />
+          <button onclick="openAddProfileModal()" class="btn-primary shrink-0">+ قطاع</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="profile-filters">
+          <button class="tab-chip active" data-filter="all" onclick="setProfileFilter('all')">الكل</button>
+          <button class="tab-chip" data-filter="egmas" onclick="setProfileFilter('egmas')">إيجي ماس</button>
+          <button class="tab-chip" data-filter="window" onclick="setProfileFilter('window')">شبابيك وأبواب</button>
+          <button class="tab-chip" data-filter="kitchen" onclick="setProfileFilter('kitchen')">مطابخ</button>
+          <button class="tab-chip" data-filter="sherif" onclick="setProfileFilter('sherif')">شريف (جامبو/تانجو/سوناتا)</button>
+          <button class="tab-chip" data-filter="ps" onclick="setProfileFilter('ps')">السلام PS</button>
+          <button class="tab-chip" data-filter="saad" onclick="setProfileFilter('saad')">السعد والعربية</button>
+          <button class="tab-chip" data-filter="verified" onclick="setProfileFilter('verified')">أوزان كتالوج موثقة</button>
+        </div>
+      </div>
+
+      <!-- Info Banner about weights -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] px-3 py-2 flex items-start gap-2 text-xs text-[var(--muted-foreground)]">
+        <span class="font-bold text-[var(--warning)] shrink-0">ملاحظة:</span>
+        <span>الأوزان المعلّمة بـ <strong class="text-[var(--success)]">موثق</strong> مأخوذة مباشرة من كتالوجات موزعين رسميين في مصر، والأوزان <strong class="text-[var(--warning)]">الاسترشادية</strong> قابلة للتعديل الفوري من زر (تعديل) لتطابق ميزان/فاتورة موردك (خاصة دفعات إيجي ماس والمطابخ).</span>
+      </div>
+
+      <!-- Profile Price Preview strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="profile-kpi-strip">
+        <div class="sheet-card p-2.5">
+          <div class="text-[var(--muted-foreground)]">سعر كجم (إيجي ماس/ثقيل)</div>
+          <div class="font-extrabold text-sm tabular mt-0.5" id="kpi-price-egmas">245 ج.م</div>
+        </div>
+        <div class="sheet-card p-2.5">
+          <div class="text-[var(--muted-foreground)]">سعر كجم (عادي/مطابخ)</div>
+          <div class="font-extrabold text-sm tabular mt-0.5" id="kpi-price-std">225 ج.م</div>
+        </div>
+        <div class="sheet-card p-2.5">
+          <div class="text-[var(--muted-foreground)]">إجمالي القطاعات</div>
+          <div class="font-extrabold text-sm tabular mt-0.5" id="kpi-total-profiles">0</div>
+        </div>
+        <div class="sheet-card p-2.5">
+          <div class="text-[var(--muted-foreground)]">طول العود المختار</div>
+          <div class="font-extrabold text-sm tabular mt-0.5 text-[var(--primary)]" id="kpi-bar-len">6.0 متر</div>
+        </div>
+      </div>
+
+      <!-- Profiles Cards Grid -->
+      <div id="profiles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: DEDUCTIONS & 1D BAR CUT ==================== -->
+    <section id="tab-deductions" class="hidden space-y-3">
+      <div class="sheet-card p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold">تخصيم الشبابيك والأبواب وتقطيع العيدان</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">أضف الشبابيك لتحصل على مقاسات القص + أقل عدد عيدان 6م أو 6.5م</p>
+          </div>
+          <button onclick="openDeductionEditModal()" class="btn-secondary text-xs py-1.5 px-2.5">تعديل المعادلات</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">القطاع / النظام</label>
+            <select id="ded-system" class="input-ctrl" onchange="onDedSystemChange()"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">نوع الفتحة / عدد الضلف</label>
+            <select id="ded-leaves" class="input-ctrl" onchange="previewDeduction()"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">العرض (سم)</label>
+            <input id="ded-width" type="number" step="0.1" value="120" oninput="previewDeduction()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">الارتفاع (سم)</label>
+            <input id="ded-height" type="number" step="0.1" value="120" oninput="previewDeduction()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">الكمية (عدد)</label>
+            <input id="ded-qty" type="number" min="1" value="1" oninput="previewDeduction()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">الاسم / المكان</label>
+            <input id="ded-label" type="text" placeholder="غرفة نوم" value="شباك 1" class="input-ctrl" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">طول العود للتقطيع</label>
+            <select id="ded-bar-len" class="input-ctrl" onchange="runBarOptimization()">
+              <option value="6">6.0 متر (600 سم)</option>
+              <option value="6.5">6.5 متر (650 سم)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">سمك المنشار (مم)</label>
+            <input id="ded-kerf" type="number" step="0.5" min="0" value="4" oninput="runBarOptimization()" class="input-ctrl tabular" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="addWindowToJob()" class="btn-primary w-full">+ إضافة للقائمة</button>
+          </div>
+        </div>
+
+        <!-- Live Preview Box -->
+        <div id="ded-live-preview" class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-2"></div>
+      </div>
+
+      <!-- Saved Window Items in Job -->
+      <div class="sheet-card p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold">قائمة الشبابيك والأبواب (<span id="job-win-count">0</span>)</h3>
+          <div class="flex items-center gap-1.5">
+            <button onclick="copyBarCutList()" class="btn-secondary text-xs py-1 px-2.5">نسخ للورشة</button>
+            <button onclick="clearWindowJob()" class="text-xs font-bold text-[var(--error)] px-2 py-1 cursor-pointer bg-transparent border-0">مسح</button>
+          </div>
+        </div>
+        <div id="job-windows-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 1D Bar Cut Optimization Visualization -->
+      <div class="sheet-card p-3 space-y-3" id="bar-opt-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold">خطة تقطيع العيدان (أقل هالك)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">توزيع ذكي على عيدان 6م / 6.5م مع حساب الفضلة وسمك المنشار</p>
+          </div>
+          <button onclick="sendBarsToPricing()" class="btn-primary text-xs py-1.5 px-3">تحويل للتسعير ⟵</button>
+        </div>
+        <div id="bar-opt-output" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FIBER & 2D SHEET CUTTING ==================== -->
+    <section id="tab-fiber" class="hidden space-y-3">
+      <div class="sheet-card p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold">تخصيم الفيبر وتقطيع الألواح (2D)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">فيبر • كلادينج • أكريليك • HPL • خشمونيوم بجميع مقاسات الألواح</p>
+          </div>
+          <button onclick="compareSheetSizes()" class="btn-secondary text-xs py-1.5 px-2.5">مقارنة الألواح</button>
+        </div>
+
+        <!-- Sheet Material & Size Selection -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">خامة اللوح</label>
+            <select id="sheet-mat" class="input-ctrl" onchange="onSheetMatChange()">
+              <option value="fiber4">فيبر جلاس 4 مم</option>
+              <option value="clad3">كلادينج 3 مم (مطابخ)</option>
+              <option value="clad4">كلادينج 4 مم (تقيل/إماراتي)</option>
+              <option value="acrylic">أكريليك لامع</option>
+              <option value="hpl">HPL / بولي لاك</option>
+              <option value="poly">بولي كربونيت / فلات</option>
+              <option value="glass">زجاج / مرايا</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">مقاس اللوح (سم)</label>
+            <select id="sheet-size" class="input-ctrl" onchange="onSheetSizeChange()">
+              <option value="122x244">122 × 244 سم (قياسي)</option>
+              <option value="122x280">122 × 280 سم (مطبخ طويل)</option>
+              <option value="122x305">122 × 305 سم (جامبو)</option>
+              <option value="125x250">125 × 250 سم (مستورد)</option>
+              <option value="122x200">122 × 200 سم (اقتصادي)</option>
+              <option value="100x200">100 × 200 سم (صغير)</option>
+              <option value="custom">مقاس مخصص...</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">سعر اللوح (ج.م)</label>
+            <input id="sheet-price" type="number" step="10" oninput="runSheetOptimization()" class="input-ctrl tabular" />
+          </div>
+        </div>
+
+        <div id="custom-sheet-dims" class="hidden grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">عرض اللوح المخصص (سم)</label>
+            <input id="custom-sheet-w" type="number" value="122" oninput="runSheetOptimization()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">طول اللوح المخصص (سم)</label>
+            <input id="custom-sheet-h" type="number" value="244" oninput="runSheetOptimization()" class="input-ctrl tabular" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">ريشة المنشار (مم)</label>
+            <input id="sheet-kerf" type="number" min="0" step="0.5" value="4" oninput="runSheetOptimization()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">هامش قص حرف (سم)</label>
+            <input id="sheet-trim" type="number" min="0" step="0.5" value="1" oninput="runSheetOptimization()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">تدوير 90°</label>
+            <select id="sheet-rotate" class="input-ctrl" onchange="runSheetOptimization()">
+              <option value="1">مسموح</option>
+              <option value="0">ممنوع</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Fiber Piece with Quick Kitchen Deduction -->
+      <div class="sheet-card p-3 space-y-2.5">
+        <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+          <button id="fiber-mode-ded" onclick="setFiberAddMode('ded')" class="tab-chip active">تخصيم تلقائي (مطبخ/باب)</button>
+          <button id="fiber-mode-raw" onclick="setFiberAddMode('raw')" class="tab-chip">إدخال مقاس صافي</button>
+        </div>
+
+        <div id="fiber-ded-preset-wrap">
+          <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">نوع القطعة وقيمة التخصيم (الخصم من المقاس الخارجي)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="fiber-preset" class="input-ctrl sm:col-span-2" onchange="onFiberPresetChange()">
+              <option value="door_frame" data-dw="8.5" data-dh="8.5">ضلفة مطبخ ببرواز ألومنيوم (−8.5 × −8.5 سم)</option>
+              <option value="door_flat" data-dw="0.4" data-dh="0.4">ضلفة فلات كلادينج / دبل (−0.4 × −0.4 سم)</option>
+              <option value="box_side" data-dw="2.0" data-dh="2.0">جنب علبة مطبخ (−2.0 × −2.0 سم)</option>
+              <option value="box_bottom" data-dw="2.0" data-dh="2.0">أرضية / سقف وحدة (−2.0 × −2.0 سم)</option>
+              <option value="box_back" data-dw="1.5" data-dh="1.5">ضهر وحدة / أبلكاش فيبر (−1.5 × −1.5 سم)</option>
+              <option value="shelf" data-dw="2.5" data-dh="2.0">رف داخلي (−2.5 × −2.0 سم)</option>
+              <option value="drawer_front" data-dw="0.6" data-dh="0.6">وش درج فلات (−0.6 × −0.6 سم)</option>
+              <option value="drawer_base" data-dw="3.0" data-dh="3.0">قاع درج فيبر (−3.0 × −3.0 سم)</option>
+              <option value="bath_door" data-dw="11.0" data-dh="11.0">حشوة باب حمام / شباك فيبر (−11 × −11 سم)</option>
+              <option value="ps_fiber" data-dw="11.0" data-dh="11.0">فيبر ضلفة PS صغير/مفصلي (−11 × −11 سم)</option>
+              <option value="custom_ded" data-dw="0" data-dh="0">تخصيم يدوي مخصص</option>
+            </select>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="fiber-dw" type="number" step="0.1" value="8.5" title="خصم العرض (سم)" placeholder="خصم عرض" class="input-ctrl tabular" oninput="previewFiberCut()" />
+              <input id="fiber-dh" type="number" step="0.1" value="8.5" title="خصم الطول (سم)" placeholder="خصم طول" class="input-ctrl tabular" oninput="previewFiberCut()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">اسم القطعة</label>
+            <input id="fiber-name" type="text" value="ضلفة علوية" class="input-ctrl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="fiber-w-label">العرض الخارجي (سم)</label>
+            <input id="fiber-w" type="number" step="0.1" value="40" oninput="previewFiberCut()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="fiber-h-label">الارتفاع الخارجي (سم)</label>
+            <input id="fiber-h" type="number" step="0.1" value="70" oninput="previewFiberCut()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">الكمية</label>
+            <input id="fiber-qty" type="number" min="1" value="4" class="input-ctrl tabular" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--content)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs">
+          <span id="fiber-net-preview" class="font-bold tabular">المقاس الصافي للقص: 31.5 × 61.5 سم</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="addKitchenStarterPack()" class="btn-secondary text-xs py-1 px-2.5">نموذج مطبخ 2م</button>
+            <button onclick="addFiberPiece()" class="btn-primary text-xs py-1.5 px-3">+ إضافة للقص</button>
+          </div>
+        </div>
+
+        <!-- Pieces List -->
+        <div class="space-y-1.5" id="fiber-pieces-list"></div>
+      </div>
+
+      <!-- 2D Packing Result & Comparison -->
+      <div id="sheet-compare-box" class="hidden sheet-card p-3 space-y-2"></div>
+
+      <div class="sheet-card p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold">مخطط تقطيع الألواح (SVG)</h3>
+          <div class="flex items-center gap-1.5">
+            <button onclick="copySheetCutList()" class="btn-secondary text-xs py-1 px-2.5">نسخ للورشة</button>
+            <button onclick="sendSheetsToPricing()" class="btn-primary text-xs py-1 px-2.5">إضافة للتسعير ⟵</button>
+          </div>
+        </div>
+        <div id="sheet-summary-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+        <div id="sheet-diagrams" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PRICING & WORKSHOP COST ==================== -->
+    <section id="tab-pricing" class="hidden space-y-3">
+      <!-- Top Summary Hero Card -->
+      <div class="sheet-card p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="pricing-card-title" class="text-sm font-extrabold">تسعير العميل وتكلفة الورشة (ج.م)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="pricing-header-sub">مقايسة متكاملة بالجنيه المصري</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button onclick="saveCurrentQuote()" class="btn-secondary text-xs py-1.5 px-2.5">حفظ المقايسة</button>
+            <button onclick="shareWhatsAppQuote()" class="btn-primary text-xs py-1.5 px-3">واتساب العميل</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--content)]" id="card-workshop-cost">
+            <div class="text-xs text-[var(--muted-foreground)]">تكلفة الورشة</div>
+            <div class="text-base font-extrabold tabular mt-0.5 text-[var(--error)]" id="out-workshop-cost">0 ج.م</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-xs text-[var(--muted-foreground)]">إجمالي العميل</div>
+            <div class="text-base font-extrabold tabular mt-0.5 text-[var(--primary)]" id="out-client-total">0 ج.م</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--content)]" id="card-net-profit">
+            <div class="text-xs text-[var(--muted-foreground)]">صافي الربح</div>
+            <div class="text-base font-extrabold tabular mt-0.5 text-[var(--success)]" id="out-net-profit">0 ج.م</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-xs text-[var(--muted-foreground)]">سعر المتر للعميل</div>
+            <div class="text-base font-extrabold tabular mt-0.5" id="out-meter-price">0 ج.م</div>
+          </div>
+        </div>
+
+        <!-- Visual Breakdown Bar (hidden in client view) -->
+        <div id="cost-breakdown-bar-wrap" class="space-y-1.5">
+          <div class="flex h-3 w-full overflow-hidden rounded-full bg-[var(--content)] border border-[var(--border)]" id="cost-bar"></div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]" id="cost-legend"></div>
+        </div>
+      </div>
+
+      <!-- Client Details & Pricing Mode -->
+      <div class="sheet-card p-3 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">اسم العميل</label>
+            <input id="q-client-name" type="text" placeholder="أستاذ / مهندس..." class="input-ctrl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">رقم الموبايل</label>
+            <input id="q-client-phone" type="tel" placeholder="01xxxxxxxxx" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">وصف الشغل</label>
+            <input id="q-job-title" type="text" value="شبابيك إيجي ماس + مطبخ" class="input-ctrl" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">إجمالي المساحة / الأمتار</label>
+            <input id="q-area" type="number" step="0.1" value="6.5" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">طريقة التسعير</label>
+            <select id="q-unit" class="input-ctrl" onchange="recalcPricing()">
+              <option value="م²">متر مربع (شبابيك)</option>
+              <option value="م.ط">متر طولي (مطبخ)</option>
+              <option value="مقطوعية">مقطوعية كاملة</option>
+            </select>
+          </div>
+          <div id="field-margin-wrap">
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">هامش الربح (%)</label>
+            <input id="q-margin" type="number" step="1" value="25" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">خصم للعميل (ج.م)</label>
+            <input id="q-discount" type="number" step="50" value="0" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cost Inputs (Workshop Internal) -->
+      <div class="sheet-card p-3 space-y-2.5" id="workshop-cost-inputs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold">تفصيل تكلفة الورشة (سري للمالك)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">بالجنيه المصري</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">وزن الألومنيوم (كجم)</label>
+            <input id="c-alu-kg" type="number" step="0.1" value="42" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">سعر الكيلو (ج.م)</label>
+            <input id="c-alu-price" type="number" step="5" value="245" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">دهان / لون (ج.م)</label>
+            <input id="c-paint-extra" type="number" step="10" value="0" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">عدد ألواح فيبر/كلادينج</label>
+            <input id="c-sheet-count" type="number" step="0.5" value="2" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">سعر اللوح (ج.م)</label>
+            <input id="c-sheet-price" type="number" step="50" value="1650" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">نسبة الهالك (%)</label>
+            <input id="c-waste-pct" type="number" step="1" value="5" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">مساحة الزجاج (م²)</label>
+            <input id="c-glass-m2" type="number" step="0.1" value="3.5" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">سعر متر الزجاج (ج.م)</label>
+            <input id="c-glass-price" type="number" step="20" value="650" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">السلك / بليسيه (ج.م)</label>
+            <input id="c-wire-cost" type="number" step="50" value="800" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">الإكسسوارات (ج.م)</label>
+            <input id="c-acc-cost" type="number" step="50" value="1800" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">المصنعية والعمالة (ج.م)</label>
+            <input id="c-labor-cost" type="number" step="50" value="2200" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">النقل والتركيب (ج.م)</label>
+            <input id="c-install-cost" type="number" step="50" value="1000" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+        </div>
+
+        <div id="cost-lines-summary" class="border-t border-[var(--border)] pt-2.5 space-y-1 text-xs"></div>
+      </div>
+
+      <!-- Deposit & Actions -->
+      <div class="sheet-card p-3 space-y-2.5">
+        <div class="grid grid-cols-3 gap-2 text-xs items-end">
+          <div>
+            <label class="block font-semibold text-[var(--muted-foreground)] mb-1">نسبة العربون (%)</label>
+            <input id="q-deposit-pct" type="number" min="0" max="100" value="50" oninput="recalcPricing()" class="input-ctrl tabular" />
+          </div>
+          <div class="rounded-xl p-2 bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">العربون المطلوب</div>
+            <div class="font-extrabold tabular text-sm" id="out-deposit">0 ج.م</div>
+          </div>
+          <div class="rounded-xl p-2 bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">الباقي عند التركيب</div>
+            <div class="font-extrabold tabular text-sm" id="out-remaining">0 ج.م</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="window.print()" class="btn-secondary flex-1">طباعة / PDF</button>
+          <button onclick="shareWhatsAppQuote()" class="btn-primary flex-1">إرسال عرض سعر واتساب</button>
+        </div>
+      </div>
+
+      <!-- Saved Quotes History -->
+      <div class="sheet-card p-3 space-y-2 no-print">
+        <h3 class="text-sm font-extrabold">المقايسات المحفوظة (<span id="saved-quotes-count">0</span>)</h3>
+        <div id="saved-quotes-list" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-2 py-1.5 no-print">
+    <div class="max-w-4xl mx-auto flex items-center justify-around gap-1">
+      <button class="nav-btn active" data-tab="profiles" onclick="switchTab('profiles')">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>القطاعات</span>
+      </button>
+      <button class="nav-btn" data-tab="deductions" onclick="switchTab('deductions')">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg>
+        <span>التخصيم</span>
+      </button>
+      <button class="nav-btn" data-tab="fiber" onclick="switchTab('fiber')">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <span>الفيبر</span>
+      </button>
+      <button class="nav-btn" data-tab="pricing" onclick="switchTab('pricing')">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line><line x1="8" y1="18" x2="12" y2="18"></line></svg>
+        <span>التسعير</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="hidden"></div>
+  <div id="toast-root" class="hidden toast-msg"></div>
+
+  <script>
+    const LOGO_DATA_URI = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCABwAHADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAwECBAYHBQAI/8QAOxAAAQIFAwIDBAcGBwAAAAAAAQIDAAQFBhESITEHE0FRYRQycZEVIkJSgaHRCCMkYnKyFyUzg5Sx0v/EABkBAAIDAQAAAAAAAAAAAAAAAAIDAAEEBf/EACMRAAICAgEEAwEBAAAAAAAAAAABAhEDBCEFEhMxMmGxIkH/2gAMAwEAAhEDEQA/AMj5hFcR7MNUqOwcigauYCuCqPjAlGKCAL5iOuDqMAXFMsjrgC+IOsQFfBgAkRHOTEVZiS5yYjLiggC4jucQdcR3OIpkQBR3gKvGCq3zAleMCwzVdUIVQLWIaXBGgzj1KgKlZ2jyl5MdKk29Va73fo2mzk72sdz2ZhTmjPGdIOOInos5J3hhQVHjmLaOnt0ZGbcrH/Bd/wDMfQlsdOKfbdjzM6zRHxXZy13lurfStS++vUC2lJH1VYAGAM4+MKnkUQ4Y3JmI2Z0rYrNEFzXFW5ejW13FNIX/AKkzNOJOChpsbk52yfkY51+9NEW9TzXKJVmKtb6nEtlzHbmJZauEOtHcHwz+Qi7SFbqPSvonT7mlrSW/dbk1MMLdnpVxaqa1jPd7ZGEDb3jgb7k8RX7jul7qZ0ccuCdpDctdDU+zLESrakLnWcZLhb8RvyMjI2xxGd5Wpcvg0RxJx4XJjTvjEVZj6gv+17brVnTNUdYaFclKJKrYLDuletKcaCge8fAgjO3pHzj9BVB0FSJGaI9GVfpFrYxtXaKeDIv8OMuIzhifOSUxKEd9h1rPGtBTn5xznDzDFJSVoW4uLpglQEmCKO0CJ3iMI0kqhNUA7kNLkPszkjVG+dCXphqy73VJz01ITKpimoTMyjmh1sKeKVaVeGUkj8Y+ew5vG5dE5rt2feYzzM00/J6FZvgxuH5o0i9+sdm9PLjm7dr1434mpymnudmY1tnUkKBCiRnZQ8IE/f1EnaW3Umaz1FXIuyKqmh8rSUmXHLnPG3xikVGnU+r/ALXVTNRkpWdl/ol50MzTKXWytMsjSSlQIOCI0VFbflrepiqpPWHR2p2SCW5V6VLKCyeUJBXgo3wQNvSMVGyzJ766h29VOltQqkrXbwmJGrtvyEoubcSWH3gN0KHONoBaFcsmW6UyEzPTVYDDHZYm30hGhqY0D6iSTxxDOtsjSK304lpSl1y00O0mbcqC5anOJabWjtkaW205ys59MwDphJ0qj9M/YZyq2xMP1KbTUBLzykuobQW0jStBxhwY/CM+1qR2YJN1THYNh4ZNpey21WdtgUiZmVKqaJUSKHVqUhIwz9lWeN/jFZtt61LmmVS1Km5t1SUlR1KRsACfAnyi3JmpirSM0iWnrYnZdtpLTrbTJcQG84ShSQrGnyB22ipS8lIUjrXWmZGUl5VlNOZw2w2EJyW15OAMbxxdrpkcGKU1Js6mvvyy5FBoonWCmsUmTopZScPLcySc/YbOPmTGRrVkxq3WeeExKURvO6FOf2I/SMk1bR1+iyk9SPd9/rOb1WKWxKvr8GrMCzvDlGBk7x1TnF8K4TXEbu+sIXYaKolBcbD0ime1at2DPvTEh+TsYoHN41jpc/otm5/V6T2/3IXk+LGY1/SL3NyyZDrtUrom6nTJSS+j3ZYNzE0lt1xSmQn6qTjIyN94yDr9cMhdFsdOnJCbafSzJuIUlKxrRuNlJ5SdjsYsV6yyb+6wuWlWH5j6AZlnJxLMusIJeDSSFEkH4ccRmvUDp/SrNolrzUop5ydqDajMrWvKCobjSMDGx8zGdex7M+ap2cKEPeppUrO+THYl0DSIkpZCvCH9qEOTNI6ITLVu2hek5MqKWEqlysgZIAz+sWhFVlpnrRU5hubl1sLkWk91LqSknQoYznGY4fTyipqtgXlJOEpae0BagM4GBmOqz0atMXw9LFdP9h7CVN0bvL76VaM9z3s6fGMO5g80JY7qzbq5fHJTq6KF1XXgUwFSc63NgoE4wjeM4ztGi9V7Vo9uSFuTVMkUyzk93w6UrUrVoIA94nzMZuDtBaODwYlju6B3M3myOdUIT4wPO8KpUDzvGwyot2uELkA1whXDBZIDm8ah01eIt24x5uy39xjJguLfY97SlsOTTFTkVTdMnCju9tRC0aeCB4jfj0gJq40g4Opclsq1ak6D1zNSqb3ssi7Jlj2hSCUBSm0gZI8NuYtl02fSrlochJ1Jw4lW/wCEqEuvKEgjlQ4wcc/nEuoKod70UOBTVUpiwQhxJ/esHyB5BHkflGf/AOH1wSNKqdPotyoFCmULC2HUKU4lOkkhCRnBONOB5xnNBTa9Y1TtdYU6kTEgr3JprdCh4Z8osVjdMqteTiXWkplKaDhc6/sgeen7x+Edjo6+07bQpjc+ZyfaKvaaXObGXTnGlKT9kDy2yTxFyu69qRZzCTck2l0AYlqLIHdYHGcY+r8k/GD8jqhfjXst1ItSiUq356kW+SqXWn/MazNr0MgDkjOxx6bDzjM7bqtNun9pFypUaYE5S0yIlRNoSe2pSGiCQSOM+PjHPTTLz62ttTVyTiLXsNnCmpRv6qXEDjCdu4fU4T5CNWk2bc6dWo4qU7NtWyAA9UZoapuePkhJGST4bfBMLbGJGKdfEdu27GOMFTk+Pk4BGKhW0Xjqz1Okr/nKZJ0emuSdDpHcEsX16nnSsgqUocJzjON+Tv4RQwcCGw4QuXLFUqGAx4mGg7wTKLH3IQrgGswhWYYKoPrhqlZGDASs+cNKoolEyk1upW3O+10uaUw4ffTyhweSk8H/ALjZLO6jyFyTDbLykU2tkgJbWrDTx/lV5+h3+MYaVRHdQlY4hcoJjYyaPoK4umcrVZ81Cluro1woUXdQUUpcVzlKvAk/gYW3endLpVTXPTYNwXEo63XJk6mWVfeOrk/1fgDzGfWd1fnqI21Ta+2uq0lOyFqP7+XH8qvtD0O/r4RCvzrBUbhU7IURs0ulEkEtDQ66PXHug+Q38z4QvtfoZa9mo3n1hpNoOqbQtFfuJv3G8/w0or18yPLn+mPny6btrt9VM1Guz7s0/uEJOzbQ+6hPCR+Z8cxx2pcDcxICcQSiC2DbbCRBSdo8TiBqVmCKFUrMIDDCY8IhDta94TXAjCQYsKVw0rzDITMQg7UYQnEMJMMJiixVYMBKR6Q8kw0xGEkJxCE4hCYaYosQnMMJhxBhNMUQbDhC6Y8BFEP/2Q==";
+
+    const STORAGE_KEY = 'albatal_tal_state_v1';
+
+    // Default Egyptian Aluminum Profiles (6m & 6.5m calculated via kgPerMeter)
+    // verified: true => taken directly from Egyptian distributor catalog snippets / manufacturer PDF
+    // verified: false => standard workshop guide weight (editable by user)
+    const DEFAULT_PROFILES = [
+      // === EGMAS إيجي ماس ===
+      { id:'eg105-fr2', brand:'egmas', brandLabel:'إيجي ماس', series:'E105', category:'window', type:'جرار', code:'E105-F2', name:'حلق E105 اثنين مجرى ببر', kgPerM:1.48, verified:false, notes:'نظام إيجي ماس جرار — طابق الوزن مع كتالوج E105 الرسمي' },
+      { id:'eg105-fr3', brand:'egmas', brandLabel:'إيجي ماس', series:'E105', category:'window', type:'جرار', code:'E105-F3', name:'حلق E105 ثلاثة مجرى (مع السلك)', kgPerM:1.72, verified:false, notes:'يتحمل ضلفتين زجاج + ضلفة سلك' },
+      { id:'eg105-sash', brand:'egmas', brandLabel:'إيجي ماس', series:'E105', category:'window', type:'جرار', code:'E105-S1', name:'ضلفة E105 زجاج مفرد/دبل', kgPerM:1.28, verified:false, notes:'عزل حراري وصوتي عالي — صلابة T6' },
+      { id:'eg105-int', brand:'egmas', brandLabel:'إيجي ماس', series:'E105', category:'window', type:'جرار', code:'E105-INT', name:'سكينة تقوية E105', kgPerM:0.62, verified:false, notes:'مكمل سكينة للفتحات العالية' },
+      { id:'eg105-fly', brand:'egmas', brandLabel:'إيجي ماس', series:'E105', category:'window', type:'جرار', code:'E105-FL', name:'ضلفة سلك E105', kgPerM:0.68, verified:false, notes:'تركب على تراك السلك المنفصل' },
+      { id:'eg777-fr', brand:'egmas', brandLabel:'إيجي ماس', series:'E777', category:'window', type:'جرار', code:'E777-F', name:'حلق E777 جرار ثقيل (فيلا)', kgPerM:1.95, verified:false, notes:'مقاومة رياح عالية للفتحات الكبيرة' },
+      { id:'eg777-sash', brand:'egmas', brandLabel:'إيجي ماس', series:'E777', category:'window', type:'جرار', code:'E777-S', name:'ضلفة E777 زجاج دبل ثقيلة', kgPerM:1.56, verified:false, notes:'مناسبة للواجهات والأبواب الجرار الكبيرة' },
+      { id:'eg47-fr', brand:'egmas', brandLabel:'إيجي ماس', series:'E47', category:'window', type:'مفصلي', code:'E47-F', name:'حلق E47 مفصلي ببر', kgPerM:1.26, verified:false, notes:'شبابيك وأبواب مفصلي — صلابة T6' },
+      { id:'eg47-sash', brand:'egmas', brandLabel:'إيجي ماس', series:'E47', category:'window', type:'مفصلي', code:'E47-S', name:'ضلفة شباك E47 مفصلي', kgPerM:1.18, verified:false, notes:'جوانات EPDM مانعة للتسريب' },
+      { id:'eg47-door', brand:'egmas', brandLabel:'إيجي ماس', series:'E47', category:'window', type:'مفصلي', code:'E47-D', name:'ضلفة باب E47 مفصلي عريضة', kgPerM:1.55, verified:false, notes:'أبواب حمامات وبلكونات' },
+      { id:'eg37-fr', brand:'egmas', brandLabel:'إيجي ماس', series:'E37', category:'window', type:'مفصلي', code:'E37-F', name:'حلق E37 مفصلي اقتصادي', kgPerM:0.96, verified:false, notes:'حل اقتصادي معتمد من إيجي ماس' },
+      { id:'eg37-sash', brand:'egmas', brandLabel:'إيجي ماس', series:'E37', category:'window', type:'مفصلي', code:'E37-S', name:'ضلفة E37 مفصلي', kgPerM:0.88, verified:false, notes:'شبابيك حمامات ومطابخ' },
+      { id:'egk-box', brand:'egmas', brandLabel:'إيجي ماس', series:'مطبخ إيجي ماس', category:'kitchen', type:'مطبخ', code:'EGK-BOX', name:'علبة هيكل مطبخ إيجي ماس (محمّل)', kgPerM:1.05, verified:false, notes:'هيكل متين مقاوم للرطوبة والماء' },
+      { id:'egk-door', brand:'egmas', brandLabel:'إيجي ماس', series:'مطبخ إيجي ماس', category:'kitchen', type:'مطبخ', code:'EGK-DR', name:'ضلفة مطبخ إيجي ماس كلادينج/فيبر', kgPerM:0.92, verified:false, notes:'تشطيب دقيق لمشاريع الإسكان المتكامل' },
+      { id:'egk-lip', brand:'egmas', brandLabel:'إيجي ماس', series:'مطبخ إيجي ماس', category:'kitchen', type:'مطبخ', code:'EGK-LP', name:'برواز / شفة مطبخ إيجي ماس', kgPerM:0.68, verified:false, notes:'تجميع الزوايا والواجهات' },
+      { id:'egk-draw', brand:'egmas', brandLabel:'إيجي ماس', series:'مطبخ إيجي ماس', category:'kitchen', type:'مطبخ', code:'EGK-DW', name:'مجرى / إطار درج إيجي ماس', kgPerM:0.74, verified:false, notes:'أدراج مطابخ قوية' },
+
+      // === شريف علي حسن (أوزان موثقة من الكتالوج المصري) ===
+      { id:'jb-4414', brand:'sherif', brandLabel:'شريف علي حسن', series:'جامبو 100', category:'window', type:'جرار', code:'2 100 4414', name:'ضلفة جامبو زجاج مفرد بدعامة', kgPerM:1.694, verified:true, notes:'عود 6.5م = 11.011 كجم (موثق)' },
+      { id:'jb-fr2', brand:'sherif', brandLabel:'شريف علي حسن', series:'جامبو 100', category:'window', type:'جرار', code:'2 100 1400', name:'حلق جامبو 100 مجريين + تراك سلك', kgPerM:2.05, verified:false, notes:'تقديري لقطاع الجامبو 100 الثقيل' },
+      { id:'tg-1820', brand:'sherif', brandLabel:'شريف علي حسن', series:'تانجو 60', category:'window', type:'جرار', code:'2 060 1820', name:'حلق تانجو بحلية 3 تراك', kgPerM:1.725, verified:true, notes:'عود 6م = 10.35 كجم (موثق)' },
+      { id:'tg-1432', brand:'sherif', brandLabel:'شريف علي حسن', series:'تانجو 60', category:'window', type:'جرار', code:'2 060 1432', name:'حلق تانجو 2 مجرى ببر 3سم وتراك سلك', kgPerM:1.652, verified:true, notes:'عود 6.5م = 10.738 كجم (موثق)' },
+      { id:'tg-4613', brand:'sherif', brandLabel:'شريف علي حسن', series:'تانجو 60', category:'window', type:'جرار', code:'2 060 4613', name:'ضلفة سوبر تانجو 78مم زجاج مفرد', kgPerM:1.074, verified:true, notes:'عود 6.5م = 6.981 كجم (موثق)' },
+      { id:'tg-9520', brand:'sherif', brandLabel:'شريف علي حسن', series:'تانجو 60', category:'window', type:'جرار', code:'2 060 9520', name:'مكمل سكينة لسوبر تانجو', kgPerM:0.358, verified:true, notes:'عود 6.5م = 2.327 كجم (موثق)' },
+      { id:'tg-9710', brand:'sherif', brandLabel:'شريف علي حسن', series:'تانجو 60', category:'window', type:'جرار', code:'2 060 9710', name:'تقوية قائم سكينة تانجو 60', kgPerM:0.531, verified:true, notes:'عود 6.5م = 3.4515 كجم (موثق)' },
+      { id:'sn-1138', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 1138', name:'حلق سوناتا صغير بر 30مم بارز', kgPerM:1.015, verified:true, notes:'عود 6.5م = 6.5975 كجم (موثق)' },
+      { id:'sn-1230', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 1230', name:'حلق سوناتا كبير بر 30مم', kgPerM:1.22, verified:true, notes:'عود 6.5م = 7.93 كجم (موثق)' },
+      { id:'sn-7181', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 7181', name:'حلق سوناتا 80مم مع السلك', kgPerM:1.515, verified:true, notes:'عود 6.5م = 9.8475 كجم (موثق)' },
+      { id:'sn-1520', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 1520', name:'حلق مدور كبير بر منفصل', kgPerM:1.32, verified:true, notes:'عود 6.5م = 8.58 كجم (موثق)' },
+      { id:'sn-2682', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 2682', name:'حلق ثابت — جروف 2', kgPerM:1.592, verified:true, notes:'عود 6م = 9.552 كجم (موثق)' },
+      { id:'sn-2072', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 2072', name:'فاصل مفصلي / منزلق 70مم', kgPerM:1.207, verified:true, notes:'عود 6.5م = 7.8455 كجم (موثق)' },
+      { id:'sn-4010', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'8 045 4010', name:'ضلفة سوناتا صغير 40.5مم — 2مم', kgPerM:1.16, verified:true, notes:'عود 6.5م = 7.54 كجم (موثق)' },
+      { id:'sn-9440', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 9440', name:'مكمل ضلفة SH 4538', kgPerM:0.541, verified:true, notes:'عود 6.5م = 3.5165 كجم (موثق)' },
+      { id:'sn-6160', brand:'sherif', brandLabel:'شريف علي حسن', series:'سوناتا 45', category:'window', type:'مفصلي', code:'1 045 6160', name:'باكيتة سوناتا 21مم', kgPerM:0.251, verified:true, notes:'عود 6.5م = 1.6315 كجم (موثق)' },
+      { id:'pn-9231', brand:'sherif', brandLabel:'شريف علي حسن', series:'بانوراما 52', category:'window', type:'مفصلي', code:'3 052 9231', name:'قطاع ناهي 170مم بانوراما', kgPerM:1.303, verified:true, notes:'عود 6م = 7.818 كجم (موثق)' },
+      { id:'pn-6121', brand:'sherif', brandLabel:'شريف علي حسن', series:'بانوراما 52', category:'window', type:'مفصلي', code:'3 052 6121', name:'حلق لضلفة تفتح للخارج', kgPerM:1.113, verified:true, notes:'عود 6.5م = 7.2345 كجم (موثق)' },
+      { id:'pn-5131', brand:'sherif', brandLabel:'شريف علي حسن', series:'بانوراما 52', category:'window', type:'مفصلي', code:'3 052 5131', name:'غطاء بزاوية 150 درجة', kgPerM:1.176, verified:true, notes:'عود 6.5م = 7.644 كجم (موثق)' },
+      { id:'pn-6002', brand:'sherif', brandLabel:'شريف علي حسن', series:'بانوراما 52', category:'window', type:'مفصلي', code:'3 052 6002', name:'مالئ فراغ الزجاج المزدوج 22مم', kgPerM:0.3, verified:true, notes:'عود 6.5م = 1.95 كجم (موثق)' },
+      { id:'pn-6012', brand:'sherif', brandLabel:'شريف علي حسن', series:'بانوراما 52', category:'window', type:'مفصلي', code:'3 052 6012', name:'مالئ فراغ الزجاج المفرد', kgPerM:0.377, verified:true, notes:'عود 6.5م = 2.4505 كجم (موثق)' },
+      { id:'ac-4226', brand:'sherif', brandLabel:'شريف علي حسن', series:'أكاسيا 42', category:'window', type:'مفصلي', code:'C 4226', name:'قطاع أكاسيا 42 رئيسي', kgPerM:1.335, verified:true, notes:'عود 6م = 8.01 كجم (موثق)' },
+      { id:'sm-40', brand:'sherif', brandLabel:'شريف علي حسن', series:'سامبا 40', category:'window', type:'مفصلي', code:'SB-401', name:'حلق سامبا 40 مفصلي', kgPerM:0.95, verified:false, notes:'اقتصادي من شريف علي حسن' },
+
+      // === السلام PS ===
+      { id:'ps-6600', brand:'ps', brandLabel:'السلام PS', series:'PS صغير 6600', category:'window', type:'جرار', code:'PS6600', name:'حلق PS صغير 6600', kgPerM:1.091, verified:true, notes:'من كتالوج السلام الرسمي (1091 جم/م)' },
+      { id:'ps-6033', brand:'ps', brandLabel:'السلام PS', series:'PS صغير 6600', category:'window', type:'جرار', code:'PS6033', name:'مكمل / سلك PS صغير', kgPerM:0.500, verified:true, notes:'من كتالوج السلام الرسمي (500 جم/م)' },
+      { id:'ps-6601', brand:'ps', brandLabel:'السلام PS', series:'PS صغير 6600', category:'window', type:'جرار', code:'PS6601', name:'ضلفة زجاج PS صغير', kgPerM:0.98, verified:false, notes:'وزن تقريبي — تأكد من فاتورة السلام' },
+      { id:'ps-9600-f', brand:'ps', brandLabel:'السلام PS', series:'PS كبير 9600', category:'window', type:'جرار', code:'PS9600', name:'حلق PS كبير 9600 (2/3 مجرى)', kgPerM:1.62, verified:false, notes:'منزلق ثقيل للفتحات الواسعة' },
+      { id:'ps-9600-s', brand:'ps', brandLabel:'السلام PS', series:'PS كبير 9600', category:'window', type:'جرار', code:'PS9601', name:'ضلفة PS كبير 8سم', kgPerM:1.25, verified:false, notes:'تتحمل زجاج دبل وسنكل' },
+      { id:'ps-4800-f', brand:'ps', brandLabel:'السلام PS', series:'PS مفصلي 4800', category:'window', type:'مفصلي', code:'PS4800', name:'حلق PS مفصلي 4800', kgPerM:1.05, verified:false, notes:'شبابيك وأبواب مفصلي' },
+      { id:'ps-4800-s', brand:'ps', brandLabel:'السلام PS', series:'PS مفصلي 4800', category:'window', type:'مفصلي', code:'PS4801', name:'ضلفة شباك/باب PS مفصلي', kgPerM:1.02, verified:false, notes:'متوافق مع بندا وساسو' },
+
+      // === السعد والعربية ===
+      { id:'sa-fr', brand:'saad', brandLabel:'السعد', series:'السعد جرار', category:'window', type:'جرار', code:'SD-101', name:'حلق السعد جرار (بشفة / بدون)', kgPerM:0.78, verified:false, notes:'اقتصادي للشبابيك العادية' },
+      { id:'sa-ada', brand:'saad', brandLabel:'السعد', series:'السعد جرار', category:'window', type:'جرار', code:'SD-201', name:'عادة وسكينة السعد', kgPerM:0.65, verified:false, notes:'أضلع ضلفة الجرار الرأسية' },
+      { id:'sa-rab', brand:'saad', brandLabel:'السعد', series:'السعد جرار', category:'window', type:'جرار', code:'SD-202', name:'رباط السعد (عرض الضلفة)', kgPerM:0.58, verified:false, notes:'أضلع الضلفة الأفقية' },
+      { id:'sa-hing', brand:'saad', brandLabel:'السعد', series:'السعد مفصلي', category:'window', type:'مفصلي', code:'SD-301', name:'ضلفة السعد مفصلي / باندا باب', kgPerM:0.72, verified:false, notes:'شبابيك وأبواب حمام اقتصادية' },
+      { id:'ar-600', brand:'saad', brandLabel:'الشركة العربية', series:'عربية 600', category:'window', type:'جرار', code:'AR-600', name:'حلق وضلفة الشركة العربية 600', kgPerM:0.95, verified:false, notes:'قطاع علب 4×8 وبشفة' },
+      { id:'ar-200', brand:'saad', brandLabel:'الشركة العربية', series:'عربية 200', category:'window', type:'مفصلي', code:'AR-200', name:'قطاع مفصلي الشركة العربية 200', kgPerM:0.86, verified:false, notes:'شبابيك وأبواب مفصلي' },
+
+      // === مطابخ ألوميتال قياسي وخشمونيوم ===
+      { id:'kt-1x8', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-1x8', name:'علبة مطبخ 1×8 (مضلع/سادة)', kgPerM:0.78, verified:false, notes:'هيكل الوحدات السفلية والعلوية' },
+      { id:'kt-1x10', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-1x10', name:'قطاع تي في 1×10 مطبخ', kgPerM:0.92, verified:false, notes:'للتحمل العالي والرخامة' },
+      { id:'kt-2x4', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-2x4', name:'علبة 2×4 قواطع وأرفف', kgPerM:0.56, verified:false, notes:'تثبيت الأرفف والفواصل' },
+      { id:'kt-2x2', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-2x2', name:'علبة 2×2 دعم وزوايا', kgPerM:0.42, verified:false, notes:'تجميع وتدعيم الوحدات' },
+      { id:'kt-sash', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-DR1', name:'ضلفة مطبخ مفرد (فيبر/زجاج)', kgPerM:0.74, verified:false, notes:'يركب فيها فيبر 4مم أو زجاج' },
+      { id:'kt-dbl', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ كلادينج/خشمونيوم', category:'kitchen', type:'مطبخ', code:'K-DR2', name:'ضلفة دبل / فلات كلادينج محمّل', kgPerM:1.08, verified:false, notes:'مخصصة للكلادينج والأكريليك وHPL' },
+      { id:'kt-h', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-H', name:'قطاع قارب / حرف H (فاصل فيبر)', kgPerM:0.48, verified:false, notes:'توصيل ألواح الفيبر والأرفف' },
+      { id:'kt-sp', brand:'kitchen', brandLabel:'مطابخ قياسي', series:'مطابخ ألوميتال', category:'kitchen', type:'مطبخ', code:'K-SP', name:'متباعد / كورنيشة علوية', kgPerM:0.52, verified:false, notes:'تشطيب أعلى المطبخ والوزرة' },
+      { id:'kt-kh', brand:'kitchen', brandLabel:'خشمونيوم', series:'خشمونيوم ثقيل', category:'kitchen', type:'مطبخ', code:'KH-100', name:'قطاع خشمونيوم ثقيل (علبة + ضلفة)', kgPerM:1.18, verified:false, notes:'ضلف فلات كلادينج وشيت' }
+    ];
+
+    // Default Egyptian deduction formulas (all in cm, editable per workshop)
+    const DEFAULT_SYSTEMS = [
+      {
+        id: 'egmas_e105', name: 'إيجي ماس E105 (جرار)', kind: 'sliding', kgPerMTotal: 1.42,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: -1.0, hOffset: -7.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -12.0, glHOff: -12.0 },
+          3: { label: '3 ضلفة جرار (3 تراك)', glassCount: 3, wMode: 'div', wOffset: 2.5, hOffset: -7.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -12.0, glHOff: -12.0 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 4.5, hOffset: -7.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -12.0, glHOff: -12.0 }
+        }
+      },
+      {
+        id: 'egmas_e777', name: 'إيجي ماس E777 (جرار ثقيل)', kind: 'sliding', kgPerMTotal: 1.75,
+        variants: {
+          2: { label: '2 ضلفة جرار ثقيل + سلك', glassCount: 2, wMode: 'div', wOffset: -1.5, hOffset: -8.8, flyWOffset: -2.0, flyHOffset: 0.3, glWOff: -13.0, glHOff: -13.0 },
+          4: { label: '4 ضلفة جرار ثقيل + سلك', glassCount: 4, wMode: 'div', wOffset: 5.0, hOffset: -8.8, flyWOffset: -1.5, flyHOffset: 0.3, glWOff: -13.0, glHOff: -13.0 }
+        }
+      },
+      {
+        id: 'egmas_e47', name: 'إيجي ماس E47 (مفصلي)', kind: 'hinged', kgPerMTotal: 1.22,
+        variants: {
+          1: { label: '1 ضلفة مفصلي', glassCount: 1, wMode: 'div', wOffset: -4.3, hOffset: -4.3, flyWOffset: 0, flyHOffset: 0, glWOff: -11.0, glHOff: -11.0 },
+          2: { label: '2 ضلفة مفصلي', glassCount: 2, wMode: 'div', wOffset: -4.7, hOffset: -4.3, flyWOffset: 0, flyHOffset: 0, glWOff: -11.0, glHOff: -11.0 }
+        }
+      },
+      {
+        id: 'egmas_e37', name: 'إيجي ماس E37 (مفصلي اقتصادي)', kind: 'hinged', kgPerMTotal: 0.92,
+        variants: {
+          1: { label: '1 ضلفة مفصلي', glassCount: 1, wMode: 'div', wOffset: -4.0, hOffset: -4.0, flyWOffset: 0, flyHOffset: 0, glWOff: -10.5, glHOff: -10.5 },
+          2: { label: '2 ضلفة مفصلي', glassCount: 2, wMode: 'div', wOffset: -4.5, hOffset: -4.0, flyWOffset: 0, flyHOffset: 0, glWOff: -10.5, glHOff: -10.5 }
+        }
+      },
+      {
+        id: 'jumbo100', name: 'جامبو 100 (شريف)', kind: 'sliding', kgPerMTotal: 1.85,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: -0.6, hOffset: -8.4, flyWOffset: -1.9, flyHOffset: 7.5, glWOff: -14.1, glHOff: -14.4 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 6.0, hOffset: -8.4, flyWOffset: -1.95, flyHOffset: 7.5, glWOff: -14.4, glHOff: -14.4 }
+        }
+      },
+      {
+        id: 'tango60', name: 'تانجو 60 (شريف)', kind: 'sliding', kgPerMTotal: 1.38,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: 1.0, hOffset: -7.3, flyWOffset: 0, flyHOffset: 0.6, glWOff: -11.5, glHOff: -10.7 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 5.5, hOffset: -7.3, flyWOffset: 4.5, flyHOffset: 0.6, glWOff: -10.7, glHOff: -10.7 }
+        }
+      },
+      {
+        id: 'ps_small', name: 'PS صغير 6600 (السلام)', kind: 'sliding', kgPerMTotal: 1.03,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: 0.0, hOffset: -6.6, flyWOffset: 0, flyHOffset: 0.3, glWOff: -11.0, glHOff: -11.0 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 5.8, hOffset: -6.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -11.0, glHOff: -11.0 }
+        }
+      },
+      {
+        id: 'ps_large', name: 'PS كبير 9600 (السلام)', kind: 'sliding', kgPerMTotal: 1.44,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: -2.0, hOffset: -9.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -12.5, glHOff: -12.5 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 2.5, hOffset: -9.5, flyWOffset: 0, flyHOffset: 0.3, glWOff: -12.5, glHOff: -12.5 }
+        }
+      },
+      {
+        id: 'ps_hinged', name: 'PS مفصلي 4800 (السلام)', kind: 'hinged', kgPerMTotal: 1.04,
+        variants: {
+          1: { label: '1 ضلفة مفصلي (حلق خارجي)', glassCount: 1, wMode: 'div', wOffset: -4.3, hOffset: -4.3, flyWOffset: 0, flyHOffset: 0, glWOff: -10.8, glHOff: -10.8 },
+          2: { label: '2 ضلفة مفصلي (حلق خارجي)', glassCount: 2, wMode: 'div', wOffset: -4.7, hOffset: -4.3, flyWOffset: 0, flyHOffset: 0, glWOff: -10.8, glHOff: -10.8 }
+        }
+      },
+      {
+        id: 'saad_sl', name: 'السعد (جرار عادة وسكينة)', kind: 'sliding', kgPerMTotal: 0.68,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: -19.5, hOffset: -5.5, flyWOffset: 10.0, flyHOffset: 0.5, glWOff: 2.5, glHOff: -16.0 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: -34.0, hOffset: -5.5, flyWOffset: 10.0, flyHOffset: 0.5, glWOff: 2.5, glHOff: -16.0 }
+        }
+      },
+      {
+        id: 'valve_big', name: 'فالف كبير (جرار)', kind: 'sliding', kgPerMTotal: 1.32,
+        variants: {
+          2: { label: '2 ضلفة جرار + سلك', glassCount: 2, wMode: 'div', wOffset: 2.2, hOffset: -6.0, flyWOffset: 0, flyHOffset: 0, glWOff: -9.8, glHOff: -9.8 },
+          4: { label: '4 ضلفة جرار + سلك', glassCount: 4, wMode: 'div', wOffset: 9.0, hOffset: -6.0, flyWOffset: 0, flyHOffset: 0, glWOff: -9.8, glHOff: -9.8 }
+        }
+      },
+      {
+        id: 'valve_mini', name: 'ميني فالف (جرار)', kind: 'sliding', kgPerMTotal: 0.94,
+        variants: {
+          2: { label: '2 ضلفة جرار', glassCount: 2, wMode: 'div', wOffset: 0.0, hOffset: -5.4, flyWOffset: 0, flyHOffset: 0, glWOff: -9.5, glHOff: -9.5 },
+          4: { label: '4 ضلفة جرار', glassCount: 4, wMode: 'div', wOffset: 4.5, hOffset: -5.4, flyWOffset: 0, flyHOffset: 0, glWOff: -9.5, glHOff: -9.5 }
+        }
+      }
+    ];
+
+    const SHEET_MATERIALS = {
+      fiber4: { name: 'فيبر جلاس 4 مم', defaultPrice: 1250 },
+      clad3: { name: 'كلادينج 3 مم (مطابخ)', defaultPrice: 1650 },
+      clad4: { name: 'كلادينج 4 مم (تقيل/إماراتي)', defaultPrice: 2350 },
+      acrylic: { name: 'أكريليك لامع', defaultPrice: 2600 },
+      hpl: { name: 'HPL / بولي لاك', defaultPrice: 3200 },
+      poly: { name: 'بولي كربونيت / فلات', defaultPrice: 1450 },
+      glass: { name: 'زجاج / مرايا', defaultPrice: 1800 }
+    };
+
+    const PIECE_COLORS = ['#0ea5e9','#f59e0b','#10b981','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16'];
+
+    const DEFAULT_STATE = {
+      workshopName: 'ورشة البطل تال للألوميتال',
+      workshopPhone: '',
+      globalBarLen: 6,
+      profileFilter: 'all',
+      clientMode: false,
+      prices: {
+        egmasKg: 245,
+        stdKg: 225,
+        fiber4: 1250,
+        clad3: 1650,
+        clad4: 2350,
+        acrylic: 2600,
+        hpl: 3200,
+        poly: 1450,
+        glass: 1800,
+        glassM2: 650
+      },
+      profiles: DEFAULT_PROFILES,
+      systems: DEFAULT_SYSTEMS,
+      windows: [
+        { id: 'w-init-1', label: 'شباك صالة', sysId: 'egmas_e105', leaves: 2, w: 150, h: 120, qty: 2 }
+      ],
+      fiberPieces: [
+        { id: 'f-1', name: 'ضلفة علوية', rawW: 40, rawH: 70, w: 31.5, h: 61.5, qty: 4 },
+        { id: 'f-2', name: 'ضلفة سفلية', rawW: 40, rawH: 75, w: 31.5, h: 66.5, qty: 4 },
+        { id: 'f-3', name: 'جنب وحدة سفلية', rawW: 60, rawH: 80, w: 58, h: 78, qty: 4 }
+      ],
+      quotes: []
+    };
+
+    let state = loadState();
+    let fiberAddMode = 'ded';
+    let lastBarResult = { bars: [], totalKg: 0, totalBars: 0, totalGlassM2: 0, totalAreaM2: 0, sysPriceKg: 245 };
+    let lastSheetResult = { sheets: [], totalSheets: 0, efficiency: 0, totalCost: 0 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          prices: { ...DEFAULT_STATE.prices, ...(parsed.prices || {}) },
+          profiles: Array.isArray(parsed.profiles) && parsed.profiles.length ? parsed.profiles : structuredClone(DEFAULT_PROFILES),
+          systems: Array.isArray(parsed.systems) && parsed.systems.length ? parsed.systems : structuredClone(DEFAULT_SYSTEMS),
+          windows: Array.isArray(parsed.windows) ? parsed.windows : structuredClone(DEFAULT_STATE.windows),
+          fiberPieces: Array.isArray(parsed.fiberPieces) ? parsed.fiberPieces : structuredClone(DEFAULT_STATE.fiberPieces),
+          quotes: Array.isArray(parsed.quotes) ? parsed.quotes : []
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function fmtNum(n, dec = 0) {
+      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast-root');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      ['profiles', 'deductions', 'fiber', 'pricing'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'deductions') { previewDeduction(); runBarOptimization(); }
+      if (tab === 'fiber') { previewFiberCut(); runSheetOptimization(); }
+      if (tab === 'pricing') { recalcPricing(); renderSavedQuotes(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleClientMode() {
+      state.clientMode = !state.clientMode;
+      saveState();
+      applyClientMode();
+      toast(state.clientMode ? 'تم تفعيل وضع العميل (التكلفة والربح مخفيان)' : 'تم العودة لوضع الورشة');
+    }
+
+    function applyClientMode() {
+      const hide = !!state.clientMode;
+      document.getElementById('client-mode-label').textContent = hide ? 'وضع العميل' : 'وضع الورشة';
+      document.getElementById('client-mode-dot').className = 'w-2 h-2 rounded-full ' + (hide ? 'bg-[var(--primary)]' : 'bg-[var(--success)]');
+      const titleEl = document.getElementById('pricing-card-title');
+      if (titleEl) titleEl.textContent = hide ? 'عرض سعر العميل (ج.م)' : 'تسعير العميل وتكلفة الورشة (ج.م)';
+      ['card-workshop-cost', 'card-net-profit', 'cost-breakdown-bar-wrap', 'workshop-cost-inputs', 'field-margin-wrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', hide);
+      });
+    }
+
+    // ==================== TAB 1: PROFILES ====================
+    function setGlobalBarLen(len) {
+      state.globalBarLen = len;
+      saveState();
+      document.getElementById('len-btn-6').className = len === 6
+        ? 'px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3 py-1 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)]';
+      document.getElementById('len-btn-65').className = len === 6.5
+        ? 'px-3 py-1 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3 py-1 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)]';
+      document.getElementById('ded-bar-len').value = String(len);
+      renderProfiles();
+      runBarOptimization();
+    }
+
+    function setProfileFilter(f) {
+      state.profileFilter = f;
+      document.querySelectorAll('#profile-filters .tab-chip').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      renderProfiles();
+    }
+
+    function getKgPriceForProfile(p) {
+      if (p.brand === 'egmas' || p.series.includes('جامبو') || p.series.includes('تانجو') || p.series.includes('9600') || p.series.includes('خشمونيوم')) {
+        return Number(state.prices.egmasKg);
+      }
+      return Number(state.prices.stdKg);
+    }
+
+    function renderProfiles() {
+      const q = (document.getElementById('profile-search').value || '').trim().toLowerCase();
+      const f = state.profileFilter || 'all';
+      const len = Number(state.globalBarLen) || 6;
+
+      document.getElementById('kpi-price-egmas').textContent = fmtNum(state.prices.egmasKg) + ' ج.م';
+      document.getElementById('kpi-price-std').textContent = fmtNum(state.prices.stdKg) + ' ج.م';
+      document.getElementById('kpi-total-profiles').textContent = state.profiles.length;
+      document.getElementById('kpi-bar-len').textContent = len.toFixed(1) + ' متر';
+
+      const filtered = state.profiles.filter(p => {
+        if (f === 'egmas' && p.brand !== 'egmas') return false;
+        if (f === 'window' && p.category !== 'window') return false;
+        if (f === 'kitchen' && p.category !== 'kitchen') return false;
+        if (f === 'sherif' && p.brand !== 'sherif') return false;
+        if (f === 'ps' && p.brand !== 'ps') return false;
+        if (f === 'saad' && p.brand !== 'saad') return false;
+        if (f === 'verified' && !p.verified) return false;
+        if (!q) return true;
+        return [p.name, p.code, p.series, p.brandLabel, p.type, p.notes].join(' ').toLowerCase().includes(q);
+      });
+
+      document.getElementById('profiles-count-sub').textContent = `معروض ${filtered.length} من ${state.profiles.length} قطاع • طول العود ${len} متر`;
+
+      const list = document.getElementById('profiles-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="sheet-card p-6 text-center text-xs text-[var(--muted-foreground)] sm:col-span-2">لا توجد قطاعات مطابقة للبحث. جرّب كلمة أخرى أو اضغط (+ قطاع).</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const w6 = p.kgPerM * 6;
+        const w65 = p.kgPerM * 6.5;
+        const barW = p.kgPerM * len;
+        const kgPrice = getKgPriceForProfile(p);
+        const barPrice = barW * kgPrice;
+        const isEgmas = p.brand === 'egmas';
+        return `
+          <div class="sheet-card p-3 flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1 mb-0.5">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded-md ${isEgmas ? 'badge-egmas' : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]'}">${esc(p.brandLabel)}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(p.series)}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-md font-semibold ${p.verified ? 'badge-verified' : 'badge-est'}">${p.verified ? 'موثق' : 'استرشادي'}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold leading-snug">${esc(p.name)}</h3>
+                </div>
+                <span class="text-xs font-mono font-bold text-[var(--muted-foreground)] bg-[var(--content)] px-1.5 py-0.5 rounded shrink-0">${esc(p.code)}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 text-xs bg-[var(--content)] border border-[var(--border)] rounded-xl p-2 tabular">
+                <div>
+                  <div class="text-[var(--muted-foreground)]">وزن المتر</div>
+                  <div class="font-extrabold">${p.kgPerM.toFixed(3)} ك</div>
+                </div>
+                <div class="${len === 6 ? 'text-[var(--primary)]' : ''}">
+                  <div class="text-[var(--muted-foreground)]">عود 6م</div>
+                  <div class="font-extrabold">${w6.toFixed(2)} ك</div>
+                </div>
+                <div class="${len === 6.5 ? 'text-[var(--primary)]' : ''}">
+                  <div class="text-[var(--muted-foreground)]">عود 6.5م</div>
+                  <div class="font-extrabold">${w65.toFixed(2)} ك</div>
+                </div>
+              </div>
+
+              ${p.notes ? `<p class="text-xs text-[var(--muted-foreground)] leading-snug">${esc(p.notes)}</p>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+              <div class="text-xs">
+                <span class="text-[var(--muted-foreground)]">سعر العود (${len}م):</span>
+                <span class="font-extrabold tabular text-[var(--primary)] mr-1">${fmtNum(barPrice)} ج.م</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="openCalcProfileModal('${p.id}')" class="btn-secondary text-xs py-1 px-2">حساب عيدان</button>
+                <button onclick="openEditProfileModal('${p.id}')" class="btn-secondary text-xs py-1 px-2">تعديل</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddProfileModal() {
+      showModal('إضافة قطاع جديد', `
+        <div class="space-y-2.5 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">الشركة</label>
+              <select id="mp-brand" class="input-ctrl">
+                <option value="egmas">إيجي ماس</option>
+                <option value="sherif">شريف علي حسن</option>
+                <option value="ps">السلام PS</option>
+                <option value="saad">السعد / العربية</option>
+                <option value="kitchen">مطابخ قياسي / خشمونيوم</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">الفئة</label>
+              <select id="mp-cat" class="input-ctrl">
+                <option value="window">شبابيك وأبواب</option>
+                <option value="kitchen">مطابخ</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">اسم النظام / السلسلة</label>
+              <input id="mp-series" type="text" placeholder="مثال: E105 أو جامبو 100" class="input-ctrl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">كود القطاع</label>
+              <input id="mp-code" type="text" placeholder="مثال: E105-99" class="input-ctrl" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[var(--muted-foreground)] mb-1">اسم القطاع</label>
+            <input id="mp-name" type="text" placeholder="مثال: حلق إيجي ماس 3 مجرى" class="input-ctrl" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">وزن المتر الطولي (كجم/م)</label>
+              <input id="mp-kgm" type="number" step="0.001" placeholder="1.450" oninput="syncModalBarWeights()" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">أو وزن عود 6م (كجم)</label>
+              <input id="mp-w6" type="number" step="0.01" placeholder="8.70" oninput="syncModalFromW6()" class="input-ctrl tabular" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[var(--muted-foreground)] mb-1">ملاحظات</label>
+            <input id="mp-notes" type="text" placeholder="لون / سماكة / مورد" class="input-ctrl" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="saveNewProfile()" class="btn-primary flex-1">حفظ القطاع</button>
+            <button onclick="closeModal()" class="btn-secondary">إلغاء</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function syncModalBarWeights() {
+      const v = parseFloat(document.getElementById('mp-kgm').value);
+      if (v > 0) document.getElementById('mp-w6').value = (v * 6).toFixed(2);
+    }
+    function syncModalFromW6() {
+      const v = parseFloat(document.getElementById('mp-w6').value);
+      if (v > 0) document.getElementById('mp-kgm').value = (v / 6).toFixed(3);
+    }
+
+    function saveNewProfile() {
+      const name = document.getElementById('mp-name').value.trim();
+      const kgPerM = parseFloat(document.getElementById('mp-kgm').value);
+      if (!name || !(kgPerM > 0)) return toast('اكتب اسم القطاع ووزنه أولاً');
+      const brand = document.getElementById('mp-brand').value;
+      const brandMap = { egmas:'إيجي ماس', sherif:'شريف علي حسن', ps:'السلام PS', saad:'السعد', kitchen:'مطابخ قياسي' };
+      const category = document.getElementById('mp-cat').value;
+      state.profiles.unshift({
+        id: 'u-' + Date.now(),
+        brand,
+        brandLabel: brandMap[brand] || brand,
+        series: document.getElementById('mp-series').value.trim() || 'مخصص',
+        category,
+        type: category === 'kitchen' ? 'مطبخ' : 'شباك/باب',
+        code: document.getElementById('mp-code').value.trim() || 'USR',
+        name,
+        kgPerM,
+        verified: true,
+        notes: document.getElementById('mp-notes').value.trim() || 'مضاف يدوياً من الورشة'
+      });
+      saveState();
+      closeModal();
+      renderProfiles();
+      toast('تم إضافة القطاع بنجاح');
+    }
+
+    function openEditProfileModal(id) {
+      const p = state.profiles.find(x => x.id === id);
+      if (!p) return;
+      showModal('تعديل وزن وبيانات القطاع', `
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block font-semibold text-[var(--muted-foreground)] mb-1">اسم القطاع</label>
+            <input id="ep-name" type="text" value="${esc(p.name)}" class="input-ctrl" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">وزن المتر (كجم/م)</label>
+              <input id="ep-kgm" type="number" step="0.001" value="${p.kgPerM}" oninput="document.getElementById('ep-w6').value=(parseFloat(this.value||0)*6).toFixed(2);document.getElementById('ep-w65').value=(parseFloat(this.value||0)*6.5).toFixed(2)" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">كود القطاع</label>
+              <input id="ep-code" type="text" value="${esc(p.code)}" class="input-ctrl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">وزن عود 6 متر (كجم)</label>
+              <input id="ep-w6" type="number" step="0.01" value="${(p.kgPerM*6).toFixed(2)}" oninput="const m=parseFloat(this.value||0)/6;document.getElementById('ep-kgm').value=m.toFixed(3);document.getElementById('ep-w65').value=(m*6.5).toFixed(2)" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">وزن عود 6.5 متر (كجم)</label>
+              <input id="ep-w65" type="number" step="0.01" value="${(p.kgPerM*6.5).toFixed(2)}" oninput="const m=parseFloat(this.value||0)/6.5;document.getElementById('ep-kgm').value=m.toFixed(3);document.getElementById('ep-w6').value=(m*6).toFixed(2)" class="input-ctrl tabular" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[var(--muted-foreground)] mb-1">ملاحظات</label>
+            <input id="ep-notes" type="text" value="${esc(p.notes || '')}" class="input-ctrl" />
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer pt-1">
+            <input id="ep-ver" type="checkbox" ${p.verified ? 'checked' : ''} class="accent-[var(--primary)]" />
+            <span>تعليم الوزن كـ «موثق من الفاتورة/الكتالوج»</span>
+          </label>
+          <div class="flex gap-2 pt-2">
+            <button onclick="saveEditProfile('${p.id}')" class="btn-primary flex-1">حفظ التعديل</button>
+            <button onclick="deleteProfile('${p.id}')" class="btn-secondary text-[var(--error)]">حذف</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEditProfile(id) {
+      const p = state.profiles.find(x => x.id === id);
+      if (!p) return;
+      const kgPerM = parseFloat(document.getElementById('ep-kgm').value);
+      if (!(kgPerM > 0)) return toast('أدخل وزناً صحيحاً');
+      p.name = document.getElementById('ep-name').value.trim() || p.name;
+      p.code = document.getElementById('ep-code').value.trim() || p.code;
+      p.kgPerM = kgPerM;
+      p.notes = document.getElementById('ep-notes').value.trim();
+      p.verified = document.getElementById('ep-ver').checked;
+      saveState();
+      closeModal();
+      renderProfiles();
+      toast('تم تحديث بيانات القطاع');
+    }
+
+    function deleteProfile(id) {
+      state.profiles = state.profiles.filter(x => x.id !== id);
+      saveState();
+      closeModal();
+      renderProfiles();
+      toast('تم حذف القطاع');
+    }
+
+    function openCalcProfileModal(id) {
+      const p = state.profiles.find(x => x.id === id);
+      if (!p) return;
+      const defaultPrice = getKgPriceForProfile(p);
+      showModal('حاسبة عيدان سريعة — ' + p.name, `
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">طول العود</label>
+              <select id="cp-len" class="input-ctrl" onchange="updateQuickCalc(${p.kgPerM})">
+                <option value="6" ${state.globalBarLen===6?'selected':''}>6 متر</option>
+                <option value="6.5" ${state.globalBarLen===6.5?'selected':''}>6.5 متر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">عدد العيدان</label>
+              <input id="cp-qty" type="number" min="1" value="5" oninput="updateQuickCalc(${p.kgPerM})" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">سعر الكيلو (ج.م)</label>
+              <input id="cp-price" type="number" value="${defaultPrice}" oninput="updateQuickCalc(${p.kgPerM})" class="input-ctrl tabular" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1.5 tabular" id="cp-out"></div>
+          <button onclick="closeModal()" class="btn-primary w-full">إغلاق</button>
+        </div>
+      `);
+      updateQuickCalc(p.kgPerM);
+    }
+
+    function updateQuickCalc(kgPerM) {
+      const len = parseFloat(document.getElementById('cp-len').value) || 6;
+      const qty = parseFloat(document.getElementById('cp-qty').value) || 0;
+      const price = parseFloat(document.getElementById('cp-price').value) || 0;
+      const oneBar = kgPerM * len;
+      const totalKg = oneBar * qty;
+      const totalCost = totalKg * price;
+      document.getElementById('cp-out').innerHTML = `
+        <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">وزن العود الواحد:</span><strong>${oneBar.toFixed(2)} كجم</strong></div>
+        <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">إجمالي الوزن (${qty} عود):</span><strong>${totalKg.toFixed(2)} كجم</strong></div>
+        <div class="flex justify-between border-t border-[var(--border)] pt-1.5 text-sm"><span class="font-bold">إجمالي التكلفة:</span><strong class="text-[var(--primary)]">${fmtNum(totalCost)} ج.م</strong></div>
+      `;
+    }
+
+    // ==================== TAB 2: DEDUCTIONS & 1D BAR OPTIMIZER ====================
+    function populateSystemSelectors() {
+      const sel = document.getElementById('ded-system');
+      sel.innerHTML = state.systems.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+      onDedSystemChange();
+    }
+
+    function onDedSystemChange() {
+      const sys = state.systems.find(s => s.id === document.getElementById('ded-system').value) || state.systems[0];
+      const lSel = document.getElementById('ded-leaves');
+      lSel.innerHTML = Object.entries(sys.variants).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+      previewDeduction();
+    }
+
+    function computeWindowCuts(sys, leaves, W, H) {
+      const v = sys.variants[leaves];
+      if (!v) return null;
+      const n = Number(leaves);
+      const sashW = (W + v.wOffset) / n;
+      const sashH = H + v.hOffset;
+      const hasFly = sys.kind === 'sliding' && (v.label.includes('سلك'));
+      const flyW = hasFly ? sashW + (v.flyWOffset || 0) : 0;
+      const flyH = hasFly ? sashH + (v.flyHOffset || 0) : 0;
+      const flyCount = hasFly ? (n === 4 ? 2 : 1) : 0;
+
+      // Glass calculation
+      let glassW = sashW + (v.glWOff || -11);
+      let glassH = (sys.id === 'saad_sl') ? (H + v.glHOff) : (sashH + (v.glHOff || -11));
+      if (sys.id === 'jumbo100') {
+        glassW = n === 2 ? (W - 29.5) / 2 : (W - 51.6) / 4;
+        glassH = H - 22.8;
+      }
+
+      return {
+        frameW: W, frameH: H,
+        sashW: Math.max(0, sashW), sashH: Math.max(0, sashH), sashCount: n,
+        flyW: Math.max(0, flyW), flyH: Math.max(0, flyH), flyCount,
+        glassW: Math.max(0, glassW), glassH: Math.max(0, glassH), glassCount: v.glassCount,
+        glassM2: Math.max(0, glassW * glassH * v.glassCount / 10000),
+        areaM2: (W * H) / 10000
+      };
+    }
+
+    function previewDeduction() {
+      const sys = state.systems.find(s => s.id === document.getElementById('ded-system').value);
+      if (!sys) return;
+      const leaves = document.getElementById('ded-leaves').value;
+      const W = parseFloat(document.getElementById('ded-width').value) || 0;
+      const H = parseFloat(document.getElementById('ded-height').value) || 0;
+      const qty = parseInt(document.getElementById('ded-qty').value) || 1;
+      const res = computeWindowCuts(sys, leaves, W, H);
+      if (!res) return;
+
+      document.getElementById('ded-live-preview').innerHTML = `
+        <div class="flex items-center justify-between text-xs">
+          <strong class="text-[var(--primary)]">معاينة التخصيم (لـ ${qty} وحدة)</strong>
+          <span class="tabular text-[var(--muted-foreground)]">المساحة: ${(res.areaM2 * qty).toFixed(2)} م²</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs tabular">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">الحلق</div>
+            <div class="font-bold">${res.frameW.toFixed(1)}×${res.frameH.toFixed(1)}</div>
+            <div class="text-[var(--muted-foreground)]">${2*qty} عرض + ${2*qty} ارتفاع</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">ضلفة الزجاج (${res.sashCount*qty})</div>
+            <div class="font-bold">${res.sashW.toFixed(1)} × ${res.sashH.toFixed(1)}</div>
+            <div class="text-[var(--muted-foreground)]">سم</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">ضلفة السلك (${res.flyCount*qty})</div>
+            <div class="font-bold">${res.flyCount ? res.flyW.toFixed(1)+' × '+res.flyH.toFixed(1) : 'بدون سلك'}</div>
+            <div class="text-[var(--muted-foreground)]">${res.flyCount ? 'سم' : '—'}</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">الزجاج (${res.glassCount*qty})</div>
+            <div class="font-bold">${res.glassW.toFixed(1)} × ${res.glassH.toFixed(1)}</div>
+            <div class="text-[var(--muted-foreground)]">${(res.glassM2*qty).toFixed(2)} م²</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addWindowToJob() {
+      const sysId = document.getElementById('ded-system').value;
+      const leaves = parseInt(document.getElementById('ded-leaves').value);
+      const w = parseFloat(document.getElementById('ded-width').value);
+      const h = parseFloat(document.getElementById('ded-height').value);
+      const qty = Math.max(1, parseInt(document.getElementById('ded-qty').value) || 1);
+      const label = document.getElementById('ded-label').value.trim() || `شباك ${state.windows.length + 1}`;
+      if (!(w > 10 && h > 10)) return toast('أدخل عرض وارتفاع صحيحين بالسنتيمتر');
+      state.windows.push({ id: 'w-' + Date.now(), label, sysId, leaves, w, h, qty });
+      saveState();
+      renderJobWindows();
+      runBarOptimization();
+      toast('تمت الإضافة لقائمة التقطيع');
+    }
+
+    function removeWindowFromJob(id) {
+      state.windows = state.windows.filter(x => x.id !== id);
+      saveState();
+      renderJobWindows();
+      runBarOptimization();
+    }
+
+    function clearWindowJob() {
+      state.windows = [];
+      saveState();
+      renderJobWindows();
+      runBarOptimization();
+      toast('تم مسح القائمة');
+    }
+
+    function renderJobWindows() {
+      document.getElementById('job-win-count').textContent = state.windows.reduce((s, w) => s + w.qty, 0);
+      const wrap = document.getElementById('job-windows-list');
+      if (!state.windows.length) {
+        wrap.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-3">أضف شباكاً أو باباً بالأعلى لحساب التخصيم وخطة تقطيع العيدان.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.windows.map(win => {
+        const sys = state.systems.find(s => s.id === win.sysId) || state.systems[0];
+        const res = computeWindowCuts(sys, win.leaves, win.w, win.h);
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold">${esc(win.label)} <span class="text-[var(--primary)]">× ${win.qty}</span></div>
+              <div class="text-[var(--muted-foreground)]">${esc(sys.name)} • ${win.leaves} ضلفة • مقاس ${win.w}×${win.h} سم</div>
+              ${res ? `<div class="tabular mt-0.5">ضلفة: <strong>${res.sashW.toFixed(1)}×${res.sashH.toFixed(1)}</strong> | زجاج: <strong>${res.glassW.toFixed(1)}×${res.glassH.toFixed(1)}</strong> (${(res.glassM2*win.qty).toFixed(2)} م²)</div>` : ''}
+            </div>
+            <button onclick="removeWindowFromJob('${win.id}')" class="text-[var(--error)] font-bold px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer shrink-0">حذف</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 1D Best-Fit Decreasing optimizer
+    function pack1D(cuts, barLenCm, kerfCm) {
+      const sorted = [...cuts].sort((a, b) => b.len - a.len);
+      const bars = [];
+      for (const cut of sorted) {
+        if (cut.len > barLenCm) {
+          bars.push({ items: [{ ...cut, oversize: true }], used: cut.len, rem: barLenCm - cut.len });
+          continue;
+        }
+        let bestIdx = -1;
+        let bestRem = Infinity;
+        for (let i = 0; i < bars.length; i++) {
+          const need = cut.len + (bars[i].items.length > 0 ? kerfCm : 0);
+          const rem = barLenCm - bars[i].used - need;
+          if (rem >= 0 && rem < bestRem) { bestRem = rem; bestIdx = i; }
+        }
+        if (bestIdx === -1) {
+          bars.push({ items: [cut], used: cut.len, rem: barLenCm - cut.len });
+        } else {
+          const need = cut.len + kerfCm;
+          bars[bestIdx].items.push(cut);
+          bars[bestIdx].used += need;
+          bars[bestIdx].rem = barLenCm - bars[bestIdx].used;
+        }
+      }
+      return bars;
+    }
+
+    function runBarOptimization() {
+      const barLenM = parseFloat(document.getElementById('ded-bar-len').value) || 6;
+      const barLenCm = barLenM * 100;
+      const kerfCm = (parseFloat(document.getElementById('ded-kerf').value) || 4) / 10;
+
+      const out = document.getElementById('bar-opt-output');
+      if (!state.windows.length) {
+        out.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-2">لا توجد قطع بعد.</p>`;
+        lastBarResult = { bars: [], totalKg: 0, totalBars: 0, totalGlassM2: 0, totalAreaM2: 0, sysPriceKg: state.prices.egmasKg };
+        return;
+      }
+
+      const groups = { 'حلق': [], 'ضلفة زجاج': [], 'ضلفة سلك': [] };
+      let totalGlassM2 = 0, totalAreaM2 = 0, weightedKgSum = 0, totalMeterSum = 0, hasEgmas = false;
+
+      for (const win of state.windows) {
+        const sys = state.systems.find(s => s.id === win.sysId) || state.systems[0];
+        if (sys.id.includes('egmas') || sys.id.includes('jumbo') || sys.id.includes('tango') || sys.id.includes('ps_large')) hasEgmas = true;
+        const res = computeWindowCuts(sys, win.leaves, win.w, win.h);
+        if (!res) continue;
+        totalGlassM2 += res.glassM2 * win.qty;
+        totalAreaM2 += res.areaM2 * win.qty;
+
+        for (let q = 0; q < win.qty; q++) {
+          groups['حلق'].push({ len: res.frameW, tag: `${win.label} (عرض)` }, { len: res.frameW, tag: `${win.label} (عرض)` },
+                             { len: res.frameH, tag: `${win.label} (ارتفاع)` }, { len: res.frameH, tag: `${win.label} (ارتفاع)` });
+          for (let l = 0; l < res.sashCount; l++) {
+            groups['ضلفة زجاج'].push({ len: res.sashW, tag: `${win.label}` }, { len: res.sashW, tag: `${win.label}` },
+                                     { len: res.sashH, tag: `${win.label}` }, { len: res.sashH, tag: `${win.label}` });
+          }
+          for (let f = 0; f < res.flyCount; f++) {
+            groups['ضلفة سلك'].push({ len: res.flyW, tag: `${win.label}` }, { len: res.flyW, tag: `${win.label}` },
+                                    { len: res.flyH, tag: `${win.label}` }, { len: res.flyH, tag: `${win.label}` });
+          }
+        }
+        const unitM = ((res.frameW + res.frameH) * 2 + (res.sashW + res.sashH) * 2 * res.sashCount + (res.flyW + res.flyH) * 2 * res.flyCount) / 100 * win.qty;
+        weightedKgSum += unitM * sys.kgPerMTotal;
+        totalMeterSum += unitM;
+      }
+
+      const avgKgPerM = totalMeterSum > 0 ? weightedKgSum / totalMeterSum : 1.2;
+      let totalBars = 0, usedSum = 0;
+      const htmlParts = [];
+      const allBarsSummary = [];
+
+      Object.entries(groups).forEach(([gName, cuts]) => {
+        if (!cuts.length) return;
+        const bars = pack1D(cuts, barLenCm, kerfCm);
+        totalBars += bars.length;
+        const gUsed = bars.reduce((s, b) => s + b.used, 0);
+        const gTotal = bars.length * barLenCm;
+        usedSum += gUsed;
+        const eff = gTotal > 0 ? (gUsed / gTotal * 100) : 0;
+        const barKg = bars.length * barLenM * avgKgPerM;
+        allBarsSummary.push({ gName, bars, barKg });
+
+        htmlParts.push(`
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <strong>${gName}: <span class="text-[var(--primary)]">${bars.length} عود (${barLenM}م)</span></strong>
+              <span class="tabular text-[var(--muted-foreground)]">استغلال ${eff.toFixed(1)}% • وزن تقديري ${barKg.toFixed(1)} كجم</span>
+            </div>
+            <div class="space-y-1.5">
+              ${bars.map((b, idx) => `
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-xs tabular text-[var(--muted-foreground)]">
+                    <span>عود #${idx + 1}</span>
+                    <span>مستغل ${b.used.toFixed(1)} سم | فضلة ${Math.max(0, b.rem).toFixed(1)} سم</span>
+                  </div>
+                  <div class="flex w-full h-6 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--card)]">
+                    ${b.items.map((it, i) => {
+                      const pct = Math.min(100, (it.len / barLenCm) * 100);
+                      const col = PIECE_COLORS[i % PIECE_COLORS.length];
+                      return `<div title="${esc(it.tag)}: ${it.len.toFixed(1)} سم" style="width:${pct}%;background:${col};color:#fff;font-size:12px" class="h-full flex items-center justify-center font-bold border-l border-white/40 overflow-hidden whitespace-nowrap">${pct >= 12 ? it.len.toFixed(0) : ''}</div>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      });
+
+      const totalKg = totalBars * barLenM * avgKgPerM;
+      const totalEff = totalBars > 0 ? (usedSum / (totalBars * barLenCm) * 100) : 0;
+      lastBarResult = { bars: allBarsSummary, totalKg, totalBars, totalGlassM2, totalAreaM2, sysPriceKg: hasEgmas ? state.prices.egmasKg : state.prices.stdKg };
+
+      out.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs tabular">
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">إجمالي العيدان</div>
+            <div class="font-extrabold text-sm text-[var(--primary)]">${totalBars} عود × ${barLenM}م</div>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">نسبة الاستغلال</div>
+            <div class="font-extrabold text-sm text-[var(--success)]">${totalEff.toFixed(1)}%</div>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">الوزن التقديري</div>
+            <div class="font-extrabold text-sm">${totalKg.toFixed(1)} كجم</div>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2">
+            <div class="text-[var(--muted-foreground)]">إجمالي الزجاج</div>
+            <div class="font-extrabold text-sm">${totalGlassM2.toFixed(2)} م²</div>
+          </div>
+        </div>
+        ${htmlParts.join('')}
+      `;
+    }
+
+    function sendBarsToPricing() {
+      if (!lastBarResult.totalBars) return toast('أضف شبابيك أولاً');
+      document.getElementById('c-alu-kg').value = lastBarResult.totalKg.toFixed(1);
+      document.getElementById('c-alu-price').value = lastBarResult.sysPriceKg;
+      document.getElementById('c-glass-m2').value = lastBarResult.totalGlassM2.toFixed(2);
+      document.getElementById('q-area').value = lastBarResult.totalAreaM2.toFixed(2);
+      recalcPricing();
+      switchTab('pricing');
+      toast('تم نقل الأوزان والزجاج إلى شاشة التسعير');
+    }
+
+    function copyBarCutList() {
+      if (!lastBarResult.bars.length) return toast('لا توجد بيانات للنسخ');
+      const lines = [`كشف تقطيع عيدان — ${state.workshopName}`];
+      lastBarResult.bars.forEach(g => {
+        lines.push(`\n• ${g.gName} (${g.bars.length} عود):`);
+        g.bars.forEach((b, i) => {
+          lines.push(`  عود ${i+1}: ${b.items.map(it => it.len.toFixed(1)).join(' + ')} سم (فضلة ${Math.max(0, b.rem).toFixed(1)} سم)`);
+        });
+      });
+      copyText(lines.join('\n'));
+    }
+
+    function openDeductionEditModal() {
+      const sys = state.systems.find(s => s.id === document.getElementById('ded-system').value) || state.systems[0];
+      const leaves = document.getElementById('ded-leaves').value;
+      const v = sys.variants[leaves];
+      showModal('تعديل معادلة التخصيم — ' + sys.name, `
+        <div class="space-y-2.5 text-xs">
+          <p class="text-[var(--muted-foreground)]">عدّل القيم بالسنتيمتر لتطابق شغلك ومواصفة المورد (القيم السالبة تعني خصم من المقاس، الموجبة تعني زيادة):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">تعديل عرض الضلفة الكلي (سم)</label>
+              <input id="ed-wo" type="number" step="0.1" value="${v.wOffset}" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">تعديل ارتفاع الضلفة (سم)</label>
+              <input id="ed-ho" type="number" step="0.1" value="${v.hOffset}" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">تعديل عرض الزجاج عن الضلفة</label>
+              <input id="ed-gwo" type="number" step="0.1" value="${v.glWOff}" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">تعديل ارتفاع الزجاج عن الضلفة</label>
+              <input id="ed-gho" type="number" step="0.1" value="${v.glHOff}" class="input-ctrl tabular" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">متوسط وزن المتر الكلي (كجم/م)</label>
+              <input id="ed-kgm" type="number" step="0.01" value="${sys.kgPerMTotal}" class="input-ctrl tabular" />
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="saveDeductionEdit('${sys.id}','${leaves}')" class="btn-primary flex-1">حفظ المعادلة</button>
+            <button onclick="closeModal()" class="btn-secondary">إلغاء</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveDeductionEdit(sysId, leaves) {
+      const sys = state.systems.find(s => s.id === sysId);
+      if (!sys || !sys.variants[leaves]) return;
+      sys.variants[leaves].wOffset = parseFloat(document.getElementById('ed-wo').value) || 0;
+      sys.variants[leaves].hOffset = parseFloat(document.getElementById('ed-ho').value) || 0;
+      sys.variants[leaves].glWOff = parseFloat(document.getElementById('ed-gwo').value) || 0;
+      sys.variants[leaves].glHOff = parseFloat(document.getElementById('ed-gho').value) || 0;
+      sys.kgPerMTotal = parseFloat(document.getElementById('ed-kgm').value) || sys.kgPerMTotal;
+      saveState();
+      closeModal();
+      previewDeduction();
+      runBarOptimization();
+      toast('تم تحديث معادلة التخصيم');
+    }
+
+    // ==================== TAB 3: FIBER & 2D SHEET NESTING ====================
+    function onSheetMatChange() {
+      const mat = document.getElementById('sheet-mat').value;
+      document.getElementById('sheet-price').value = state.prices[mat] || SHEET_MATERIALS[mat].defaultPrice;
+      runSheetOptimization();
+    }
+
+    function onSheetSizeChange() {
+      const val = document.getElementById('sheet-size').value;
+      document.getElementById('custom-sheet-dims').classList.toggle('hidden', val !== 'custom');
+      runSheetOptimization();
+    }
+
+    function getSheetDims() {
+      const val = document.getElementById('sheet-size').value;
+      if (val === 'custom') {
+        return {
+          w: Math.max(20, parseFloat(document.getElementById('custom-sheet-w').value) || 122),
+          h: Math.max(20, parseFloat(document.getElementById('custom-sheet-h').value) || 244)
+        };
+      }
+      const [w, h] = val.split('x').map(Number);
+      return { w, h };
+    }
+
+    function setFiberAddMode(m) {
+      fiberAddMode = m;
+      document.getElementById('fiber-mode-ded').classList.toggle('active', m === 'ded');
+      document.getElementById('fiber-mode-raw').classList.toggle('active', m === 'raw');
+      document.getElementById('fiber-ded-preset-wrap').classList.toggle('hidden', m !== 'ded');
+      document.getElementById('fiber-w-label').textContent = m === 'ded' ? 'العرض الخارجي (سم)' : 'العرض الصافي (سم)';
+      document.getElementById('fiber-h-label').textContent = m === 'ded' ? 'الارتفاع الخارجي (سم)' : 'الارتفاع الصافي (سم)';
+      previewFiberCut();
+    }
+
+    function onFiberPresetChange() {
+      const opt = document.getElementById('fiber-preset').selectedOptions[0];
+      document.getElementById('fiber-dw').value = opt.dataset.dw || 0;
+      document.getElementById('fiber-dh').value = opt.dataset.dh || 0;
+      const nm = opt.textContent.split('(')[0].trim();
+      document.getElementById('fiber-name').value = nm;
+      previewFiberCut();
+    }
+
+    function previewFiberCut() {
+      const rw = parseFloat(document.getElementById('fiber-w').value) || 0;
+      const rh = parseFloat(document.getElementById('fiber-h').value) || 0;
+      const dw = fiberAddMode === 'ded' ? (parseFloat(document.getElementById('fiber-dw').value) || 0) : 0;
+      const dh = fiberAddMode === 'ded' ? (parseFloat(document.getElementById('fiber-dh').value) || 0) : 0;
+      const nw = Math.max(0, rw - dw);
+      const nh = Math.max(0, rh - dh);
+      document.getElementById('fiber-net-preview').textContent = `المقاس الصافي للقص: ${nw.toFixed(1)} × ${nh.toFixed(1)} سم`;
+    }
+
+    function addFiberPiece() {
+      const name = document.getElementById('fiber-name').value.trim() || 'قطعة فيبر';
+      const rawW = parseFloat(document.getElementById('fiber-w').value) || 0;
+      const rawH = parseFloat(document.getElementById('fiber-h').value) || 0;
+      const dw = fiberAddMode === 'ded' ? (parseFloat(document.getElementById('fiber-dw').value) || 0) : 0;
+      const dh = fiberAddMode === 'ded' ? (parseFloat(document.getElementById('fiber-dh').value) || 0) : 0;
+      const w = +(rawW - dw).toFixed(2);
+      const h = +(rawH - dh).toFixed(2);
+      const qty = Math.max(1, parseInt(document.getElementById('fiber-qty').value) || 1);
+      if (!(w > 1 && h > 1)) return toast('المقاس الصافي غير صالح بعد التخصيم');
+      state.fiberPieces.push({ id: 'f-' + Date.now(), name, rawW, rawH, w, h, qty });
+      saveState();
+      renderFiberPieces();
+      runSheetOptimization();
+      toast('تم إضافة قطعة الفيبر');
+    }
+
+    function addKitchenStarterPack() {
+      state.fiberPieces = [
+        { id: 'fk-1', name: 'ضلفة علوية', rawW: 40, rawH: 70, w: 31.5, h: 61.5, qty: 4 },
+        { id: 'fk-2', name: 'ضلفة سفلية', rawW: 40, rawH: 75, w: 31.5, h: 66.5, qty: 4 },
+        { id: 'fk-3', name: 'جنب علبة سفلية', rawW: 60, rawH: 80, w: 58, h: 78, qty: 4 },
+        { id: 'fk-4', name: 'جنب علبة علوية', rawW: 35, rawH: 70, w: 33, h: 68, qty: 4 },
+        { id: 'fk-5', name: 'وش درج', rawW: 50, rawH: 18, w: 49.4, h: 17.4, qty: 3 },
+        { id: 'fk-6', name: 'قاع درج', rawW: 48, rawH: 50, w: 45, h: 47, qty: 3 }
+      ];
+      saveState();
+      renderFiberPieces();
+      runSheetOptimization();
+      toast('تم تحميل نموذج مطبخ 2 متر لتجربة التقطيع');
+    }
+
+    function removeFiberPiece(id) {
+      state.fiberPieces = state.fiberPieces.filter(x => x.id !== id);
+      saveState();
+      renderFiberPieces();
+      runSheetOptimization();
+    }
+
+    function renderFiberPieces() {
+      const wrap = document.getElementById('fiber-pieces-list');
+      if (!state.fiberPieces.length) {
+        wrap.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-2">لا توجد قطع فيبر مضافة.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.fiberPieces.map((p, i) => `
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded shrink-0" style="background:${PIECE_COLORS[i % PIECE_COLORS.length]}"></span>
+            <div class="min-w-0">
+              <div class="font-bold truncate">${esc(p.name)} <span class="text-[var(--primary)]">× ${p.qty}</span></div>
+              <div class="text-[var(--muted-foreground)] tabular">صافي القص: <strong>${p.w} × ${p.h} سم</strong> ${p.rawW !== p.w || p.rawH !== p.h ? `(من ${p.rawW}×${p.rawH})` : ''}</div>
+            </div>
+          </div>
+          <button onclick="removeFiberPiece('${p.id}')" class="text-[var(--error)] font-bold px-2 py-0.5 cursor-pointer bg-transparent border-0">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    // 2D MaxRects (Best-Short-Side-Fit) Optimizer — minimal waste with kerf, trim, and 90° rotation
+    function pack2DSheets(pieces, sheetW, sheetH, kerfCm, trimCm, allowRotate) {
+      const usableW = Math.max(10, sheetW - trimCm * 2);
+      const usableH = Math.max(10, sheetH - trimCm * 2);
+
+      const expanded = [];
+      pieces.forEach((p, groupIdx) => {
+        for (let k = 0; k < p.qty; k++) {
+          expanded.push({
+            name: p.name, w: p.w, h: p.h,
+            color: PIECE_COLORS[groupIdx % PIECE_COLORS.length],
+            area: p.w * p.h
+          });
+        }
+      });
+
+      function runStrategy(items) {
+        const sheets = [];
+        const oversized = [];
+
+        function pruneFree(freeRects) {
+          for (let i = 0; i < freeRects.length; i++) {
+            for (let j = i + 1; j < freeRects.length; j++) {
+              const a = freeRects[i], b = freeRects[j];
+              if (a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h) {
+                freeRects.splice(i, 1); i--; break;
+              }
+              if (b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h) {
+                freeRects.splice(j, 1); j--;
+              }
+            }
+          }
+        }
+
+        function placeInSheet(sh, rect) {
+          const placedX = rect.x, placedY = rect.y;
+          const pw = rect.w + kerfCm, ph = rect.h + kerfCm;
+          const nextFree = [];
+          for (const fr of sh.freeRects) {
+            if (placedX >= fr.x + fr.w || placedX + pw <= fr.x || placedY >= fr.y + fr.h || placedY + ph <= fr.y) {
+              nextFree.push(fr);
+              continue;
+            }
+            if (placedX > fr.x) nextFree.push({ x: fr.x, y: fr.y, w: placedX - fr.x, h: fr.h });
+            if (placedX + pw < fr.x + fr.w) nextFree.push({ x: placedX + pw, y: fr.y, w: fr.x + fr.w - (placedX + pw), h: fr.h });
+            if (placedY > fr.y) nextFree.push({ x: fr.x, y: fr.y, w: fr.w, h: placedY - fr.y });
+            if (placedY + ph < fr.y + fr.h) nextFree.push({ x: fr.x, y: placedY + ph, w: fr.w, h: fr.y + fr.h - (placedY + ph) });
+          }
+          sh.freeRects = nextFree.filter(r => r.w > 0.5 && r.h > 0.5);
+          pruneFree(sh.freeRects);
+        }
+
+        function findBest(sh, item) {
+          const orients = allowRotate && item.w !== item.h
+            ? [{ w: item.w, h: item.h, rot: false }, { w: item.h, h: item.w, rot: true }]
+            : [{ w: item.w, h: item.h, rot: false }];
+          let best = null;
+          for (const fr of sh.freeRects) {
+            for (const o of orients) {
+              if (o.w <= fr.w + 1e-6 && o.h <= fr.h + 1e-6) {
+                const leftoverH = Math.abs(fr.h - o.h);
+                const leftoverW = Math.abs(fr.w - o.w);
+                const shortSide = Math.min(leftoverH, leftoverW);
+                const longSide = Math.max(leftoverH, leftoverW);
+                if (!best || shortSide < best.shortSide || (shortSide === best.shortSide && longSide < best.longSide)) {
+                  best = { x: fr.x, y: fr.y, w: o.w, h: o.h, rot: o.rot, shortSide, longSide };
+                }
+              }
+            }
+          }
+          return best;
+        }
+
+        for (const item of items) {
+          let bestChoice = null;
+          for (let si = 0; si < sheets.length; si++) {
+            const b = findBest(sheets[si], item);
+            if (b && (!bestChoice || b.shortSide < bestChoice.b.shortSide || (b.shortSide === bestChoice.b.shortSide && b.longSide < bestChoice.b.longSide))) {
+              bestChoice = { si, b };
+            }
+          }
+          if (bestChoice) {
+            const sh = sheets[bestChoice.si];
+            const b = bestChoice.b;
+            sh.items.push({ x: trimCm + b.x, y: trimCm + b.y, w: b.w, h: b.h, name: item.name, color: item.color, rot: b.rot });
+            sh.usedArea += b.w * b.h;
+            placeInSheet(sh, b);
+          } else {
+            const newSh = { w: sheetW, h: sheetH, freeRects: [{ x: 0, y: 0, w: usableW, h: usableH }], items: [], usedArea: 0 };
+            const b = findBest(newSh, item);
+            if (!b) { oversized.push(item); continue; }
+            newSh.items.push({ x: trimCm + b.x, y: trimCm + b.y, w: b.w, h: b.h, name: item.name, color: item.color, rot: b.rot });
+            newSh.usedArea += b.w * b.h;
+            placeInSheet(newSh, b);
+            sheets.push(newSh);
+          }
+        }
+        return { sheets, oversized };
+      }
+
+      // Compare two sort orders and pick fewer sheets (higher utilization)
+      const byArea = [...expanded].sort((a, b) => b.area - a.area || Math.max(b.w, b.h) - Math.max(a.w, a.h));
+      const byMax = [...expanded].sort((a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) || b.area - a.area);
+      const r1 = runStrategy(byArea);
+      const r2 = runStrategy(byMax);
+      const chosen = r1.sheets.length <= r2.sheets.length ? r1 : r2;
+
+      const totalArea = chosen.sheets.length * sheetW * sheetH;
+      const usedArea = chosen.sheets.reduce((s, sh) => s + sh.usedArea, 0);
+      const efficiency = totalArea > 0 ? (usedArea / totalArea * 100) : 0;
+      return { sheets: chosen.sheets, oversized: chosen.oversized, efficiency, usedArea, totalArea };
+    }
+
+    function runSheetOptimization() {
+      const { w: sw, h: sh } = getSheetDims();
+      const kerfCm = (parseFloat(document.getElementById('sheet-kerf').value) || 4) / 10;
+      const trimCm = parseFloat(document.getElementById('sheet-trim').value) || 0;
+      const allowRot = document.getElementById('sheet-rotate').value === '1';
+      const price = parseFloat(document.getElementById('sheet-price').value) || 0;
+
+      const kpi = document.getElementById('sheet-summary-kpis');
+      const diag = document.getElementById('sheet-diagrams');
+
+      if (!state.fiberPieces.length) {
+        kpi.innerHTML = '';
+        diag.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-4">أضف قطع فيبر أو اضغط (نموذج مطبخ 2م) لعرض مخطط التقطيع.</p>`;
+        lastSheetResult = { sheets: [], totalSheets: 0, efficiency: 0, totalCost: 0 };
+        return;
+      }
+
+      const res = pack2DSheets(state.fiberPieces, sw, sh, kerfCm, trimCm, allowRot);
+      const totalCost = res.sheets.length * price;
+      lastSheetResult = { ...res, totalSheets: res.sheets.length, totalCost, sheetW: sw, sheetH: sh, price };
+
+      kpi.innerHTML = `
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2 tabular">
+          <div class="text-[var(--muted-foreground)]">عدد الألواح</div>
+          <div class="font-extrabold text-sm text-[var(--primary)]">${res.sheets.length} لوح</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2 tabular">
+          <div class="text-[var(--muted-foreground)]">نسبة الاستغلال</div>
+          <div class="font-extrabold text-sm text-[var(--success)]">${res.efficiency.toFixed(1)}%</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2 tabular">
+          <div class="text-[var(--muted-foreground)]">نسبة الهالك</div>
+          <div class="font-extrabold text-sm text-[var(--warning)]">${(100 - res.efficiency).toFixed(1)}%</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2 tabular">
+          <div class="text-[var(--muted-foreground)]">تكلفة الألواح</div>
+          <div class="font-extrabold text-sm">${fmtNum(totalCost)} ج.م</div>
+        </div>
+      `;
+
+      const overWarn = res.oversized.length
+        ? `<div class="rounded-xl border border-[var(--error)] bg-[var(--content)] p-2.5 text-xs text-[var(--error)] font-bold">تحذير: توجد ${res.oversized.length} قطعة أكبر من مقاس اللوح (${sw}×${sh} سم) — اختر لوحاً أكبر.</div>`
+        : '';
+
+      // Render crisp SVG diagrams (always readable, aspect-preserved)
+      const svgList = res.sheets.map((sheet, idx) => {
+        const eff = (sheet.usedArea / (sheet.w * sheet.h) * 100).toFixed(1);
+        const viewW = 360;
+        const scale = viewW / sheet.h; // Draw horizontally (length along X) for mobile readability!
+        const viewH = Math.max(120, sheet.w * scale);
+        const rects = sheet.items.map(it => {
+          // Rotate display: sheet.h on X axis, sheet.w on Y axis
+          const x = it.y * scale;
+          const y = it.x * scale;
+          const rw = it.h * scale;
+          const rh = it.w * scale;
+          const cx = x + rw / 2;
+          const cy = y + rh / 2;
+          const vertical = rh > rw * 1.15 && rh > 42 && rw > 18;
+          const showHoriz = !vertical && rw > 42 && rh > 20;
+          const labelDim = `${it.w.toFixed(0)}×${it.h.toFixed(0)}${it.rot ? '↻' : ''}`;
+          return `
+            <g>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, rw).toFixed(1)}" height="${Math.max(1, rh).toFixed(1)}" fill="${it.color}" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.2" rx="2" />
+              ${showHoriz ? `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">${labelDim}</text>` : ''}
+              ${vertical ? `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})">${labelDim}</text>` : ''}
+            </g>
+          `;
+        }).join('');
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 space-y-1.5">
+            <div class="flex justify-between text-xs tabular">
+              <strong>لوح #${idx + 1} (${sheet.w} × ${sheet.h} سم)</strong>
+              <span class="text-[var(--success)] font-bold">استغلال ${eff}% • ${sheet.items.length} قطعة</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 ${viewW} ${viewH.toFixed(0)}" class="w-full h-auto rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                <rect x="0" y="0" width="${viewW}" height="${viewH.toFixed(0)}" fill="var(--card)" />
+                ${rects}
+              </svg>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">ملاحظة: اتجاه الرسم أفقي (الطول ${sheet.h} سم × العرض ${sheet.w} سم) لسهولة القراءة على الموبايل.</div>
+          </div>
+        `;
+      }).join('');
+
+      diag.innerHTML = overWarn + svgList;
+    }
+
+    function compareSheetSizes() {
+      if (!state.fiberPieces.length) return toast('أضف قطع فيبر أولاً للمقارنة');
+      const box = document.getElementById('sheet-compare-box');
+      const kerfCm = (parseFloat(document.getElementById('sheet-kerf').value) || 4) / 10;
+      const trimCm = parseFloat(document.getElementById('sheet-trim').value) || 0;
+      const allowRot = document.getElementById('sheet-rotate').value === '1';
+      const sizes = [[122,244],[122,280],[122,305],[125,250],[122,200]];
+      const rows = sizes.map(([w, h]) => {
+        const r = pack2DSheets(state.fiberPieces, w, h, kerfCm, trimCm, allowRot);
+        return `
+          <div class="flex items-center justify-between text-xs border-b border-[var(--border)] py-1.5 last:border-0 tabular">
+            <strong>لوح ${w} × ${h} سم</strong>
+            <span>${r.sheets.length} لوح • استغلال <strong class="text-[var(--success)]">${r.efficiency.toFixed(1)}%</strong> • هالك ${(100-r.efficiency).toFixed(1)}%</span>
+          </div>
+        `;
+      }).join('');
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold">مقارنة أقل هالك بين مقاسات الألواح</h3>
+          <button onclick="document.getElementById('sheet-compare-box').classList.add('hidden')" class="text-xs font-bold text-[var(--muted-foreground)] bg-transparent border-0 cursor-pointer">إغلاق</button>
+        </div>
+        <div>${rows}</div>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function copySheetCutList() {
+      if (!lastSheetResult.sheets.length) return toast('لا توجد ألواح للنسخ');
+      const matName = SHEET_MATERIALS[document.getElementById('sheet-mat').value].name;
+      const lines = [`كشف تقطيع ألواح (${matName}) — ${state.workshopName}`, `مقاس اللوح: ${lastSheetResult.sheetW}×${lastSheetResult.sheetH} سم | العدد: ${lastSheetResult.totalSheets} لوح | الاستغلال: ${lastSheetResult.efficiency.toFixed(1)}%`];
+      lastSheetResult.sheets.forEach((sh, i) => {
+        lines.push(`\nلوح #${i+1}:`);
+        sh.items.forEach(it => lines.push(`  - ${it.name}: ${it.w.toFixed(1)}×${it.h.toFixed(1)} سم${it.rot?' (مدور)':''}`));
+      });
+      copyText(lines.join('\n'));
+    }
+
+    function sendSheetsToPricing() {
+      if (!lastSheetResult.totalSheets) return toast('أضف قطع فيبر أولاً');
+      document.getElementById('c-sheet-count').value = lastSheetResult.totalSheets;
+      document.getElementById('c-sheet-price').value = lastSheetResult.price;
+      recalcPricing();
+      switchTab('pricing');
+      toast('تم نقل عدد وتكلفة الألواح للتسعير');
+    }
+
+    // ==================== TAB 4: PRICING & WORKSHOP COST ====================
+    function numVal(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+    function recalcPricing() {
+      const aluCost = numVal('c-alu-kg') * numVal('c-alu-price') + numVal('c-paint-extra');
+      const sheetCost = numVal('c-sheet-count') * numVal('c-sheet-price');
+      const glassCost = numVal('c-glass-m2') * numVal('c-glass-price');
+      const wireCost = numVal('c-wire-cost');
+      const accCost = numVal('c-acc-cost');
+      const laborCost = numVal('c-labor-cost') + numVal('c-install-cost');
+      const wastePct = numVal('c-waste-pct');
+      const wasteCost = (aluCost + sheetCost + glassCost) * (wastePct / 100);
+
+      const totalWorkshop = aluCost + sheetCost + glassCost + wireCost + accCost + laborCost + wasteCost;
+      const marginPct = numVal('q-margin');
+      const profitGross = totalWorkshop * (marginPct / 100);
+      const discount = numVal('q-discount');
+      const clientTotal = Math.max(0, totalWorkshop + profitGross - discount);
+      const netProfit = clientTotal - totalWorkshop;
+      const area = Math.max(0.01, numVal('q-area'));
+      const unit = document.getElementById('q-unit').value;
+      const meterPrice = unit === 'مقطوعية' ? clientTotal : clientTotal / area;
+
+      const depPct = Math.min(100, Math.max(0, numVal('q-deposit-pct')));
+      const deposit = clientTotal * (depPct / 100);
+      const remaining = clientTotal - deposit;
+
+      document.getElementById('out-workshop-cost').textContent = fmtNum(totalWorkshop) + ' ج.م';
+      document.getElementById('out-client-total').textContent = fmtNum(clientTotal) + ' ج.م';
+      document.getElementById('out-net-profit').textContent = fmtNum(netProfit) + ' ج.م';
+      document.getElementById('out-net-profit').className = 'text-base font-extrabold tabular mt-0.5 ' + (netProfit >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+      document.getElementById('out-meter-price').textContent = unit === 'مقطوعية' ? 'مقطوعية' : `${fmtNum(meterPrice)} ج/${unit}`;
+      document.getElementById('out-deposit').textContent = fmtNum(deposit) + ' ج.م';
+      document.getElementById('out-remaining').textContent = fmtNum(remaining) + ' ج.م';
+      document.getElementById('pricing-header-sub').textContent = `${document.getElementById('q-job-title').value || 'مقايسة'} • ${unit === 'مقطوعية' ? 'مقطوعية كاملة' : `${area} ${unit}`}`;
+
+      // Cost Breakdown Bar
+      const parts = [
+        { label: 'ألومنيوم ودهان', val: aluCost, color: '#0ea5e9' },
+        { label: 'فيبر/كلادينج', val: sheetCost, color: '#f59e0b' },
+        { label: 'زجاج وسلك', val: glassCost + wireCost, color: '#6366f1' },
+        { label: 'إكسسوار', val: accCost, color: '#ec4899' },
+        { label: 'مصنعية ونقل', val: laborCost, color: '#14b8a6' },
+        { label: 'هالك احتياطي', val: wasteCost, color: '#ef4444' },
+        { label: 'صافي الربح', val: Math.max(0, netProfit), color: '#10b981' }
+      ];
+      const grand = Math.max(1, parts.reduce((s, p) => s + p.val, 0));
+      document.getElementById('cost-bar').innerHTML = parts.filter(p => p.val > 0).map(p =>
+        `<div style="width:${(p.val/grand*100).toFixed(1)}%;background:${p.color}" title="${p.label}: ${fmtNum(p.val)} ج.م"></div>`
+      ).join('');
+      document.getElementById('cost-legend').innerHTML = parts.filter(p => p.val > 0).map(p =>
+        `<span class="inline-flex items-center gap-1 tabular"><i class="w-2 h-2 rounded-full inline-block" style="background:${p.color}"></i>${p.label}: <strong>${fmtNum(p.val)}</strong></span>`
+      ).join('');
+
+      document.getElementById('cost-lines-summary').innerHTML = `
+        <div class="flex justify-between tabular"><span class="text-[var(--muted-foreground)]">خامات (ألومنيوم + ألواح + زجاج + سلك + إكسسوار):</span><strong>${fmtNum(aluCost+sheetCost+glassCost+wireCost+accCost)} ج.م</strong></div>
+        <div class="flex justify-between tabular"><span class="text-[var(--muted-foreground)]">هالك احتياطي (${wastePct}%):</span><strong>${fmtNum(wasteCost)} ج.م</strong></div>
+        <div class="flex justify-between tabular"><span class="text-[var(--muted-foreground)]">مصنعية ونقل وتركيب:</span><strong>${fmtNum(laborCost)} ج.م</strong></div>
+        <div class="flex justify-between tabular text-[var(--success)] font-bold"><span>الربح الصافي (${clientTotal>0 ? (netProfit/totalWorkshop*100).toFixed(1) : 0}% من التكلفة):</span><span>${fmtNum(netProfit)} ج.م</span></div>
+      `;
+
+      return { totalWorkshop, clientTotal, netProfit, meterPrice, deposit, remaining, area, unit };
+    }
+
+    function saveCurrentQuote() {
+      const calc = recalcPricing();
+      const q = {
+        id: 'q-' + Date.now(),
+        date: new Date().toLocaleDateString('ar-EG'),
+        clientName: document.getElementById('q-client-name').value.trim() || 'عميل نقدي',
+        clientPhone: document.getElementById('q-client-phone').value.trim(),
+        jobTitle: document.getElementById('q-job-title').value.trim() || 'شغل ألوميتال',
+        ...calc,
+        inputs: {
+          area: numVal('q-area'), unit: document.getElementById('q-unit').value,
+          margin: numVal('q-margin'), discount: numVal('q-discount'),
+          aluKg: numVal('c-alu-kg'), aluPrice: numVal('c-alu-price'),
+          paintExtra: numVal('c-paint-extra'), sheetCount: numVal('c-sheet-count'),
+          sheetPrice: numVal('c-sheet-price'), wastePct: numVal('c-waste-pct'),
+          glassM2: numVal('c-glass-m2'), glassPrice: numVal('c-glass-price'),
+          wireCost: numVal('c-wire-cost'), accCost: numVal('c-acc-cost'),
+          laborCost: numVal('c-labor-cost'), installCost: numVal('c-install-cost')
+        }
+      };
+      state.quotes.unshift(q);
+      saveState();
+      renderSavedQuotes();
+      toast('تم حفظ المقايسة على الجهاز');
+    }
+
+    function renderSavedQuotes() {
+      document.getElementById('saved-quotes-count').textContent = state.quotes.length;
+      const wrap = document.getElementById('saved-quotes-list');
+      if (!state.quotes.length) {
+        wrap.innerHTML = `<p class="text-[var(--muted-foreground)] text-center py-2">لا توجد مقايسات محفوظة بعد.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.quotes.map(q => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold truncate">${esc(q.clientName)} — ${esc(q.jobTitle)}</div>
+            <div class="text-[var(--muted-foreground)] tabular">${esc(q.date)} • للعميل: <strong class="text-[var(--primary)]">${fmtNum(q.clientTotal)} ج.م</strong>${!state.clientMode ? ` • ربح: <strong class="text-[var(--success)]">${fmtNum(q.netProfit)}</strong>` : ''}</div>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="loadQuote('${q.id}')" class="btn-secondary text-xs py-1 px-2">فتح</button>
+            <button onclick="deleteQuote('${q.id}')" class="text-[var(--error)] font-bold px-1.5 bg-transparent border-0 cursor-pointer">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadQuote(id) {
+      const q = state.quotes.find(x => x.id === id);
+      if (!q) return;
+      document.getElementById('q-client-name').value = q.clientName;
+      document.getElementById('q-client-phone').value = q.clientPhone || '';
+      document.getElementById('q-job-title').value = q.jobTitle;
+      if (q.inputs) {
+        document.getElementById('q-area').value = q.inputs.area;
+        document.getElementById('q-unit').value = q.inputs.unit;
+        document.getElementById('q-margin').value = q.inputs.margin;
+        document.getElementById('q-discount').value = q.inputs.discount;
+        document.getElementById('c-alu-kg').value = q.inputs.aluKg;
+        document.getElementById('c-alu-price').value = q.inputs.aluPrice;
+        document.getElementById('c-paint-extra').value = q.inputs.paintExtra;
+        document.getElementById('c-sheet-count').value = q.inputs.sheetCount;
+        document.getElementById('c-sheet-price').value = q.inputs.sheetPrice;
+        document.getElementById('c-waste-pct').value = q.inputs.wastePct;
+        document.getElementById('c-glass-m2').value = q.inputs.glassM2;
+        document.getElementById('c-glass-price').value = q.inputs.glassPrice;
+        document.getElementById('c-wire-cost').value = q.inputs.wireCost;
+        document.getElementById('c-acc-cost').value = q.inputs.accCost;
+        document.getElementById('c-labor-cost').value = q.inputs.laborCost;
+        document.getElementById('c-install-cost').value = q.inputs.installCost;
+      }
+      recalcPricing();
+      toast('تم تحميل المقايسة');
+    }
+
+    function deleteQuote(id) {
+      state.quotes = state.quotes.filter(x => x.id !== id);
+      saveState();
+      renderSavedQuotes();
+    }
+
+    function shareWhatsAppQuote() {
+      const calc = recalcPricing();
+      const cname = document.getElementById('q-client-name').value.trim() || 'عميلنا العزيز';
+      const jtitle = document.getElementById('q-job-title').value.trim() || 'أعمال ألوميتال';
+      const phone = document.getElementById('q-client-phone').value.replace(/\D/g, '');
+      const msg = [
+        `*عرض سعر — ${state.workshopName}*`,
+        `التاريخ: ${new Date().toLocaleDateString('ar-EG')}`,
+        `العميل: ${cname}`,
+        `الوصف: ${jtitle}`,
+        calc.unit === 'مقطوعية' ? '' : `المساحة / الكمية: ${calc.area} ${calc.unit}`,
+        calc.unit === 'مقطوعية' ? '' : `سعر ${calc.unit}: ${fmtNum(calc.meterPrice)} جنيه`,
+        `*الإجمالي النهائي: ${fmtNum(calc.clientTotal)} جنيه مصري*`,
+        `العربون: ${fmtNum(calc.deposit)} جنيه | الباقي عند التسليم: ${fmtNum(calc.remaining)} جنيه`,
+        state.workshopPhone ? `للتواصل: ${state.workshopPhone}` : '',
+        `شكراً لثقتكم في البطل تال.`
+      ].filter(Boolean).join('\n');
+      copyText(msg);
+      const intl = phone.startsWith('01') ? '2' + phone : phone;
+      window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('تم النسخ بنجاح')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('تم النسخ بنجاح'); } catch (e) { toast('انسخ النص يدوياً'); }
+      ta.remove();
+    }
+
+    // ==================== SETTINGS & BACKUP MODAL ====================
+    function openSettingsModal() {
+      showModal('إعدادات البطل تال والأسعار', `
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">اسم الورشة (في عروض الأسعار)</label>
+              <input id="st-name" type="text" value="${esc(state.workshopName)}" class="input-ctrl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[var(--muted-foreground)] mb-1">رقم موبايل الورشة</label>
+              <input id="st-phone" type="tel" value="${esc(state.workshopPhone)}" class="input-ctrl tabular" />
+            </div>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-2">
+            <div class="font-bold mb-1.5">الأسعار الافتراضية (جنيه مصري)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">كجم إيجي ماس / ثقيل</label><input id="st-egkg" type="number" value="${state.prices.egmasKg}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">كجم عادي / مطابخ</label><input id="st-stkg" type="number" value="${state.prices.stdKg}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">لوح فيبر 4مم</label><input id="st-f4" type="number" value="${state.prices.fiber4}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">لوح كلادينج 3مم</label><input id="st-c3" type="number" value="${state.prices.clad3}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">لوح كلادينج 4مم</label><input id="st-c4" type="number" value="${state.prices.clad4}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">لوح أكريليك</label><input id="st-acr" type="number" value="${state.prices.acrylic}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">لوح HPL</label><input id="st-hpl" type="number" value="${state.prices.hpl}" class="input-ctrl tabular" /></div>
+              <div><label class="block text-[var(--muted-foreground)] mb-0.5">متر الزجاج م²</label><input id="st-gm2" type="number" value="${state.prices.glassM2}" class="input-ctrl tabular" /></div>
+            </div>
+          </div>
+
+          <button onclick="saveSettings()" class="btn-primary w-full">حفظ الإعدادات</button>
+
+          <div class="border-t border-[var(--border)] pt-2 space-y-2">
+            <div class="font-bold">تثبيت التطبيق على الموبايل (PWA)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              • على <strong>أندرويد (Chrome)</strong>: افتح رابط نسخة PWA ثم اضغط القائمة (⋮) ⟵ <strong>تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</strong>.<br/>
+              • على <strong>آيفون (Safari)</strong>: اضغط زر المشاركة (↑) ⟵ <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.<br/>
+              يعمل التطبيق بعد التثبيت أوفلاين بالكامل باسم ولوجو <strong>البطل تال</strong>.
+            </p>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-2 flex flex-wrap gap-2">
+            <button onclick="exportBackup()" class="btn-secondary flex-1">تصدير نسخة احتياطية</button>
+            <label class="btn-secondary flex-1 text-center cursor-pointer">استيراد نسخة<input type="file" accept=".json" onchange="importBackup(event)" class="hidden" /></label>
+          </div>
+          <button onclick="resetAllData()" class="w-full text-xs text-[var(--error)] font-bold py-1.5 bg-transparent border-0 cursor-pointer">استرجاع البيانات الافتراضية</button>
+        </div>
+      `);
+    }
+
+    function saveSettings() {
+      state.workshopName = document.getElementById('st-name').value.trim() || 'ورشة البطل تال للألوميتال';
+      state.workshopPhone = document.getElementById('st-phone').value.trim();
+      state.prices.egmasKg = parseFloat(document.getElementById('st-egkg').value) || state.prices.egmasKg;
+      state.prices.stdKg = parseFloat(document.getElementById('st-stkg').value) || state.prices.stdKg;
+      state.prices.fiber4 = parseFloat(document.getElementById('st-f4').value) || state.prices.fiber4;
+      state.prices.clad3 = parseFloat(document.getElementById('st-c3').value) || state.prices.clad3;
+      state.prices.clad4 = parseFloat(document.getElementById('st-c4').value) || state.prices.clad4;
+      state.prices.acrylic = parseFloat(document.getElementById('st-acr').value) || state.prices.acrylic;
+      state.prices.hpl = parseFloat(document.getElementById('st-hpl').value) || state.prices.hpl;
+      state.prices.glassM2 = parseFloat(document.getElementById('st-gm2').value) || state.prices.glassM2;
+      saveState();
+      renderProfiles();
+      onSheetMatChange();
+      closeModal();
+      toast('تم حفظ الأسعار والإعدادات');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `albatal-tal-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      toast('تم تحميل النسخة الاحتياطية');
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...data };
+          saveState();
+      
+    // === PWA Offline Support & Install Prompt ===
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const bar = document.createElement('div');
+      bar.id = 'install-banner';
+      bar.className = 'no-print';
+      bar.innerHTML = `<div class="sheet-card p-2.5 flex items-center justify-between gap-2 text-xs">
+        <span>📲 ثبّت تطبيق <strong>البطل تال</strong> على شاشة موبايلك للعمل أوفلاين</span>
+        <button id="btn-install-pwa" class="btn-primary text-xs py-1 px-3">تثبيت</button>
+      </div>`;
+      const main = document.querySelector('main');
+      if (main) main.parentNode.insertBefore(bar, main);
+      document.getElementById('btn-install-pwa').onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        bar.remove();
+      };
+    });
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      document.getElementById('theme-toggle-btn').textContent = isLight ? '☾' : '☀︎';
+      try { localStorage.setItem('albatal_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('albatal_theme') === 'light') {
+        document.documentElement.classList.add('light');
+        document.getElementById('theme-toggle-btn').textContent = '☾';
+      }
+    } catch (e) {}
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    initApp();
+          closeModal();
+          toast('تم استعادة النسخة الاحتياطية');
+        } catch (e) { toast('ملف غير صالح'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('هل تريد استرجاع القطاعات والأسعار الافتراضية؟')) return;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+  
+    // === PWA Offline Support & Install Prompt ===
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const bar = document.createElement('div');
+      bar.id = 'install-banner';
+      bar.className = 'no-print';
+      bar.innerHTML = `<div class="sheet-card p-2.5 flex items-center justify-between gap-2 text-xs">
+        <span>📲 ثبّت تطبيق <strong>البطل تال</strong> على شاشة موبايلك للعمل أوفلاين</span>
+        <button id="btn-install-pwa" class="btn-primary text-xs py-1 px-3">تثبيت</button>
+      </div>`;
+      const main = document.querySelector('main');
+      if (main) main.parentNode.insertBefore(bar, main);
+      document.getElementById('btn-install-pwa').onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        bar.remove();
+      };
+    });
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      document.getElementById('theme-toggle-btn').textContent = isLight ? '☾' : '☀︎';
+      try { localStorage.setItem('albatal_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('albatal_theme') === 'light') {
+        document.documentElement.classList.add('light');
+        document.getElementById('theme-toggle-btn').textContent = '☾';
+      }
+    } catch (e) {}
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    initApp();
+      closeModal();
+      toast('تم استرجاع الافتراضي');
+    }
+
+    // ==================== MODAL HELPERS ====================
+    function showModal(title, bodyHtml) {
+      const root = document.getElementById('modal-root');
+      root.className = 'modal-backdrop';
+      root.innerHTML = `
+        <div class="modal-box space-y-3" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="text-sm font-extrabold">${esc(title)}</h3>
+            <button onclick="closeModal()" class="text-lg leading-none font-bold text-[var(--muted-foreground)] bg-transparent border-0 cursor-pointer px-2">×</button>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+      root.onclick = closeModal;
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.className = 'hidden';
+      root.innerHTML = '';
+    }
+
+    // ==================== INIT ====================
+    function initApp() {
+      document.getElementById('app-logo-img').src = './logo.png'; document.getElementById('app-logo-img').onerror = function(){ this.src = LOGO_DATA_URI; };
+      applyClientMode();
+      setGlobalBarLen(state.globalBarLen || 6);
+      populateSystemSelectors();
+      renderJobWindows();
+      runBarOptimization();
+      document.getElementById('sheet-price').value = state.prices.fiber4;
+      renderFiberPieces();
+      previewFiberCut();
+      runSheetOptimization();
+      recalcPricing();
+      renderSavedQuotes();
+    }
+
+
+    // === PWA Offline Support & Install Prompt ===
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const bar = document.createElement('div');
+      bar.id = 'install-banner';
+      bar.className = 'no-print';
+      bar.innerHTML = `<div class="sheet-card p-2.5 flex items-center justify-between gap-2 text-xs">
+        <span>📲 ثبّت تطبيق <strong>البطل تال</strong> على شاشة موبايلك للعمل أوفلاين</span>
+        <button id="btn-install-pwa" class="btn-primary text-xs py-1 px-3">تثبيت</button>
+      </div>`;
+      const main = document.querySelector('main');
+      if (main) main.parentNode.insertBefore(bar, main);
+      document.getElementById('btn-install-pwa').onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        bar.remove();
+      };
+    });
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      document.getElementById('theme-toggle-btn').textContent = isLight ? '☾' : '☀︎';
+      try { localStorage.setItem('albatal_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('albatal_theme') === 'light') {
+        document.documentElement.classList.add('light');
+        document.getElementById('theme-toggle-btn').textContent = '☾';
+      }
+    } catch (e) {}
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
